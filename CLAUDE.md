@@ -100,7 +100,12 @@ Final_Thamilmathy/
 ---
 
 ## Progress log and facts found (Claude updates this)
-**NEXT: user tests Step 7, then Step 8 (advice evaluation CSV + report figures).** Gemini key is in `.env` (never commit it).
+**NEXT: user rates the 20 advice cases (results/advice_eval.csv), then `python src/advice_eval.py summary`; then Step 9 (deployment).** Gemini key is in `.env` (never commit it).
+
+- **2026-12-10, Step 8 (src/advice_eval.py, src/report_figures.py).**
+  - Advice evaluation: 20 cases (6 disease classes x en/uz/ru, high band, real correct test photos; + 2 medium cases en/ru; Healthy Leaf excluded = fixed text). `results/advice_eval.csv` (utf-8-sig, empty rating columns llm_correctness / llm_clarity / table_clarity 1-5 + rater/agronomist comments) and `results/advice_eval_readable.md`. Automatic checks (`advice_auto_checks.csv`): 20/20 answered by gemini-3.5-flash-lite, 20/20 passed the number safety check, 20/20 cite only retrieved rows, 18/18 high answers have the 4 headings, median 4.6 s, 166 words. Observed: product/dose lines stay in English inside uz/ru answers (prompt says keep names exactly), source typos copied (e.g. "bleaching powde").
+  - `summary` command -> advice_rating_summary.csv + advice_ratings.png once ratings exist; `generate --retry` redoes failed cases only; generate refuses to overwrite ratings without --force.
+  - Report figures: fig_model_comparison, fig_per_class_recall, fig_domain_shift, fig_confidence_bands, fig_pipeline + `results/report_numbers.md` (all headline numbers + figure list). Still needed from the user: app screenshots for the report.
 
 - **2026-12-10, Step 7 (app.py, src/classifier.py, .streamlit/config.toml)** built and tested headless (AppTest): high-band photo → Gemini 4-part advice with KB row ids; healthy photo in Uzbek → fixed message; no exceptions in en/uz/ru or on About page.
   - `src/classifier.py`: loads `models/cottoncare_model.pt` without downloading ImageNet weights, applies EXIF rotation, returns top-3 + band.
