@@ -102,6 +102,7 @@ Final_Thamilmathy/
 ## Progress log and facts found (Claude updates this)
 **NEXT: all 9 steps done. Open items: user rates the 20 advice cases, app screenshots for the report, native-speaker check of uz/ru, name in proposal.** Gemini key is in `.env` (never commit it).
 
+- **2026-12-10, after phone test:** camera no longer starts on page load (upload is the default; camera only when chosen via a radio, because st.tabs starts the camera even in a hidden tab). Bacterial Blight label now also says 'angular leaf spot' (en) / 'угловатая пятнистость' (ru) - same disease (Xanthomonas citri pv. malvacearum, gommoz).
 - **2026-12-10, deployed** by the user on Streamlit Community Cloud: https://cottoncare.streamlit.app/ (health check OK). Link added to README and About page.
 
 - **2026-12-10, Step 9 (deployment prep)** done in the repo; the click-through on share.streamlit.io must be done by the user (GitHub login).

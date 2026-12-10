@@ -43,8 +43,9 @@ TOTAL_BUDGET_SECONDS = 45    # after this, stop trying and show the knowledge-ba
 LANGUAGE_NAMES = {"en": "English", "uz": "Uzbek (Latin script)", "ru": "Russian"}
 
 CLASS_NAMES = {
-    "Bacterial Blight": {"en": "Bacterial blight", "uz": "Bakterial kuyish (gommoz)",
-                         "ru": "Бактериальный ожог (гоммоз)"},
+    "Bacterial Blight": {"en": "Bacterial blight (angular leaf spot)",
+                         "uz": "Bakterial kuyish (gommoz)",
+                         "ru": "Бактериальный ожог (гоммоз, угловатая пятнистость)"},
     "Curl Virus": {"en": "Leaf curl virus", "uz": "Barg buralish virusi",
                    "ru": "Вирус скручивания листьев"},
     "Healthy Leaf": {"en": "Healthy leaf", "uz": "Sog'lom barg", "ru": "Здоровый лист"},

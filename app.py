@@ -33,7 +33,9 @@ UI = {
                "the leaf filling most of the picture. The model was trained on such photos "
                "and is much less reliable on picked leaves or whole plants.",
         "camera": "Take a photo", "upload": "Upload a photo",
-        "upload_label": "Choose a leaf photo (JPG or PNG)",
+        "upload_label": "Choose a leaf photo (JPG or PNG). On a phone you can also take a "
+                        "new photo with your camera here.",
+        "photo_source": "Photo source",
         "save": "Allow saving my photo to improve the model",
         "saved": "Thank you, your photo was saved.",
         "your_photo": "Your photo", "result": "Result",
@@ -60,7 +62,9 @@ UI = {
                "suratga oling. Uzilgan barglar yoki butun o'simlik suratlarida model "
                "ancha kam ishonchli.",
         "camera": "Suratga olish", "upload": "Surat yuklash",
-        "upload_label": "Barg suratini tanlang (JPG yoki PNG)",
+        "upload_label": "Barg suratini tanlang (JPG yoki PNG). Telefonda shu yerda kamera "
+                        "bilan yangi surat ham olishingiz mumkin.",
+        "photo_source": "Surat manbasi",
         "save": "Modelni yaxshilash uchun suratimni saqlashga ruxsat beraman",
         "saved": "Rahmat, suratingiz saqlandi.",
         "your_photo": "Sizning suratingiz", "result": "Natija",
@@ -87,7 +91,9 @@ UI = {
                "дневном свете, чтобы лист занимал большую часть кадра. На сорванных листьях "
                "или снимках целого растения модель работает гораздо хуже.",
         "camera": "Сделать фото", "upload": "Загрузить фото",
-        "upload_label": "Выберите фото листа (JPG или PNG)",
+        "upload_label": "Выберите фото листа (JPG или PNG). На телефоне здесь можно "
+                        "также сделать новое фото камерой.",
+        "photo_source": "Источник фото",
         "save": "Разрешаю сохранить моё фото для улучшения модели",
         "saved": "Спасибо, ваше фото сохранено.",
         "your_photo": "Ваше фото", "result": "Результат",
@@ -137,12 +143,13 @@ def use_streamlit_secret():
 
 def photo_input(t):
     """Camera or upload; returns the uploaded file (or None)."""
-    camera_tab, upload_tab = st.tabs([t["camera"], t["upload"]])
-    with upload_tab:
-        uploaded = st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"])
-    with camera_tab:
-        taken = st.camera_input(t["camera"], label_visibility="collapsed")
-    return taken or uploaded
+    # Upload is the default; the live camera starts only when the user picks it
+    # (st.tabs would start the camera at once, even in a hidden tab).
+    choice = st.radio(t["photo_source"], [t["upload"], t["camera"]], horizontal=True,
+                      label_visibility="collapsed")
+    if choice == t["camera"]:
+        return st.camera_input(t["camera"], label_visibility="collapsed")
+    return st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"])
 
 
 def save_photo(photo_file, top):
