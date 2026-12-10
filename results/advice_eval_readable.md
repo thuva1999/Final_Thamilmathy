@@ -7,36 +7,38 @@ Rate each case in `advice_eval.csv` (1 = bad, 5 = very good): **llm_correctness*
 
 ## A01: Bacterial Blight (high, en)
 
-Photo `data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00232.jpg`, confidence 1.0, runner-up Leaf Redding. Rows: KB007 KB008 KB009 KB010 KB011 KB012 KB013. Model: gemini-3.5-flash-lite, 3.9 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00232.jpg`, confidence 1.0, runner-up Leaf Redding. Rows: KB007 KB008 KB009 KB010 KB011 KB012 KB013. Model: gemini-3.5-flash-lite, 7.0 s. Safety check: passed.
 
 ### A. AI answer
 
 ### What it is
-* Water-soaked lesions on leaves turning brown with an angular shape [KB007].
-* Spots encircled by a yellow halo on the upper side, turning red and spreading to veins [KB007].
+* Water-soaked lesions on leaves turn brown with an angular shape [KB007].
+* Spots are restricted by veins, appear on both sides, and may have a yellow halo [KB007].
+* Lesions can lead to defoliation [KB007].
 
 ### What to do now
 * Remove or destroy infected plant debris [KB009].
 * Rogue out volunteer cotton plants and host weeds [KB009].
+* Use mulching to prevent soil-borne bacteria from spreading to leaves [KB010].
 * Spray Streptomycin sulphate + Tetracycline combination 300 g + Copper oxychloride (dosage: 1.25kg/ha and repeat 15 days later) [KB012].
-* bleaching powde in irrigation water (dosage: 5 kg/ha) [KB012].
+* Use bleaching powde in irrigation water (dosage: 5 kg/ha) [KB012].
 
 ### How to prevent it
 * Plant resistant cotton varieties [KB013].
 * Practice crop rotation [KB013].
 * Maintain proper irrigation practices [KB013].
-* Delint seeds with Sulphuric Acid at 100 ml/kg [KB013].
-* Use seed treatments such as Carboxin 37.5% + Thiram 37.5% DS @ 3.5 g/kg [KB013].
+* Delint seeds with concentrated sulphuric acid at 100 ml/kg [KB013].
+* Treat seeds with carboxin or oxycarboxin at 2g/kg [KB013].
+* Soak seeds in 1000 ppm Streptomycin Sulphate or in a 40-50 ppm streptomycin solution before sowing [KB013].
+* Treat seeds with Carboxin 37.5% + Thiram 37.5% DS @ 3.5 g/kg of seeds [KB013].
+* Mix seeds with 0.2% Pseudomonas fluorescens WP, shade dry, and sow [KB013].
 
 ### When to call an agronomist
-* If the disease is spreading [agronomist advice].
-* If there is no improvement [agronomist advice].
-* If you are unsure [agronomist advice].
-* Before using chemicals [agronomist advice].
+Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
 ### B. Table version (shown without AI)
 
-### Bacterial blight
+### Bacterial blight (angular leaf spot)
 
 **What it is**
 
@@ -110,32 +112,34 @@ _Advice shown directly from the knowledge base (no AI text)._
 
 ## A02: Bacterial Blight (high, uz)
 
-Photo `data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00108.jpg`, confidence 0.999, runner-up Leaf Redding. Rows: KB007 KB008 KB009 KB010 KB011 KB012 KB013. Model: gemini-3.5-flash-lite, 2.6 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00108.jpg`, confidence 0.999, runner-up Leaf Redding. Rows: KB007 KB008 KB009 KB010 KB011 KB012 KB013. Model: gemini-3.5-flash-lite, 6.2 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Bu nima
-- Barglarda suvga to'yingan dog'lar paydo bo'ladi, keyinchalik ular qo'ng'ir tusga kirib, burchakli shaklga ega bo'ladi [KB007].
-- Dog'lar tomirlar bilan cheklangan bo'lib, barglarning ikki tomonida ham ko'rinadi [KB007].
-- Yuqori qismdagi dog'lar sariq halqa bilan o'ralgan bo'ladi [KB007].
+* Barglarda suv tekkandek dog'lar paydo bo'ladi, keyin ular qo'ng'ir tusga kirib, burchakli shakl oladi [KB007].
+* Dog'lar tomirlar va mayda tomirlar bilan chegaralanib, bargning ikki tomonida ham ko'rinadi [KB007].
+* Dog'lar bargning yuqori qismida sariq halqa bilan o'ralgan bo'ladi [KB007].
+* Dog'lar qizil rangga kirib, barglardan tomirlarga tarqalishi mumkin [KB007].
+* Infeksiya barglarning to'kilishiga olib kelishi mumkin [KB007].
 
 ### Hozir nima qilish kerak
-- Kasallangan o'simlik qoldiqlarini yig'ib oling yoki yo'q qiling [KB009].
-- O'z-o'zidan unib chiqqan g'o'za o'simliklarini va begona o'tlarni yo'q qiling [KB009].
-- V-Cure Fungicide Plus Bactericide [KB010].
-- Spray Streptomycin sulphate + Tetracycline combination 300 g + Copper oxychloride (dosage: 1.25kg/ha and repeat 15 days later) [KB012].
-- bleaching powde in irrigation water (dosage: 5 kg/ha) [KB012].
+* Kasallangan o'simlik qoldiqlarini yig'ib oling yoki yo'q qiling [KB009].
+* O'suvchi g'o'za o'simliklari va begona o'tlarni yulib tashlang [KB009].
+* O'simliklar immunitetini oshirish uchun dengiz o'ti ekstraktlaridan (Seaweed Extracts) foydalaning [KB010].
+* Tuproqdagi bakteriyalarning barglarga tarqalishini oldini olish uchun mulchalashdan foydalaning [KB010].
+* V-Cure Fungicide Plus Bactericide qo'llang [KB010].
+* Streptomycin sulphate + Tetracycline combination 300 g + Copper oxychloride (dosage: 1.25kg/ha and repeat 15 days later) purkamalarini qo'llang [KB012].
+* bleaching powde in irrigation water (dosage: 5 kg/ha) qo'llang [KB012].
 
 ### Qanday oldini olish mumkin
-- Chidamli g'o'za navlarini ekish [KB013].
-- Almashlab ekish amaliyotini qo'llash [KB013].
-- To'g'ri sug'orish amaliyotini saqlash [KB013].
+* Chidamli g'o'za navlarini eking [KB013].
+* Almashlab ekish amaliyotini qo'llang [KB013].
+* To'g'ri sug'orish amaliyotini saqlang [KB013].
+* G'o'za urug'larini tozalash uchun kontsentrlangan sulfat kislotasidan 100 ml/kg miqdorida foydalaning [KB013].
 
 ### Qachon agronomga murojaat qilish kerak
-- Kasallik tarqalsa.
-- Yaxshilanish kuzatilmasa.
-- Nima qilishni bilmay turganda.
-- Kimyoviy moddalarni ishlatishdan oldin.
+Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
 ### B. Table version (shown without AI)
 
@@ -213,34 +217,39 @@ _Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt
 
 ## A03: Bacterial Blight (high, ru)
 
-Photo `data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00175.jpg`, confidence 0.99, runner-up Leaf Hopper Jassids. Rows: KB007 KB008 KB009 KB010 KB011 KB012 KB013. Model: gemini-3.5-flash-lite, 11.2 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00175.jpg`, confidence 0.99, runner-up Leaf Hopper Jassids. Rows: KB007 KB008 KB009 KB010 KB011 KB012 KB013. Model: gemini-3.5-flash-lite, 8.9 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Что это
-* Водные пятна на листьях, которые становятся коричневыми и имеют угловатую форму [KB007].
-* Пятна ограничены жилками, видны с обеих сторон, окружены желтым орелом и могут стать красными [KB007].
+- На листьях появляются мокнущие пятна, которые позже становятся коричневыми и приобретают угловатую форму [KB007].
+- Пятна ограничены жилками, появляются с обеих сторон, окружены желтым ореолом, могут стать красными и переходить на жилки [KB007].
+- Болезнь может приводить к опадению листьев [KB007].
 
 ### Что делать сейчас
-* Удалите или уничтожьте зараженные растительные остатки [KB009].
-* Удалите дикорастущий хлопчатник и сорняки-хозяева [KB009].
-* Примените мульчирование для предотвращения распространения бактерий [KB010].
-* Используйте V-Cure Fungicide Plus Bactericide [KB010].
-* Применяйте Spray Streptomycin sulphate + Tetracycline combination 300 g + Copper oxychloride (дозировка: 1.25kg/ha и повторить через 15 дней) [KB012].
-* Используйте bleaching powde в поливной воде (дозировка: 5 kg/ha) [KB012].
+- Удалите или уничтожьте зараженные растительные остатки [KB009].
+- Удалите сорные растения и лишние растения хлопчатника [KB009].
+- Используйте мульчирование для предотвращения распространения бактерий из почвы на листья [KB010].
+- Применяйте V-Cure Fungicide Plus Bactericide [KB010].
+- Опрыскивайте смесью Streptomycin sulphate + Tetracycline 300 г + Copper oxychloride с дозировкой 1.25 кг/га, повторяя через 15 дней [KB012].
+- Используйте bleaching powde в поливной воде с дозировкой 5 кг/га [KB012].
 
 ### Как предотвратить
-* Сажайте устойчивые сорта хлопчатника [KB013].
-* Соблюдайте севооборот [KB013].
-* Поддерживайте правильный режим полива [KB013].
-* Проводите делинтинг серной кислотой (100 мл/кг семян) [KB013].
+- Сажайте устойчивые сорта хлопчатника [KB013].
+- Применяйте севооборот [KB013].
+- Поддерживайте правильный режим полива [KB013].
+- Обрабатывайте семена концентрированной серной кислотой (100 мл/кг) [KB013].
+- Проводите обработку семян средствами carboxin или oxycarboxin (2 г/кг) [KB013].
+- Замачивайте семена в растворе Streptomycin Sulphate [KB013].
+- Обрабатывайте семена Carboxin 37.5% + Thiram 37.5% DS (3.5 г/кг) [KB013].
+- Смешивайте семена с Pseudomonas fluorescens WP (0.2%) [KB013].
 
 ### Когда обратиться к агроному
-* Обратитесь к агроному при активном распространении болезни, отсутствии улучшений, сомнениях в диагнозе или перед применением химикатов. Контекст не содержит других подробных указаний на этот счет.
+Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
 ### B. Table version (shown without AI)
 
-### Бактериальный ожог (гоммоз)
+### Бактериальный ожог (гоммоз, угловатая пятнистость)
 
 **Что это**
 
@@ -314,32 +323,34 @@ _Совет показан напрямую из базы знаний (без �
 
 ## A04: Curl Virus (high, en)
 
-Photo `data/raw/sarcld2024/Original Dataset/Curl Virus/CV00004.jpg`, confidence 0.996, runner-up Leaf Redding. Rows: KB026 KB027 KB028 KB029 KB030 KB031 KB032. Model: gemini-3.5-flash-lite, 11.9 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Curl Virus/CV00004.jpg`, confidence 0.996, runner-up Leaf Redding. Rows: KB026 KB027 KB028 KB029 KB030 KB031 KB032. Model: gemini-3.5-flash-lite, 3.1 s. Safety check: passed.
 
 ### A. AI answer
 
 ### What it is
-- Leaves curl upwards and downwards, veins thicken and swell, and leaves develop a leathery texture [KB026].
-- Small veins yellow on the lower surface, sometimes with a cup-shaped outgrowth on the underside [KB026].
-- Plant vigour reduces and infected plants look bushy [KB026].
-- Leaves become shiny with honeydew or darkened by sooty mould [KB026].
+* Thickening of veins, leaf curling upwards and downwards, and a cup-shaped outgrowth on the underside of leaves [KB026].
+* Leaves become shiny with honeydew or darkened by sooty mould, and plants give a bushy appearance with reduced plant vigour [KB026].
+* Transmission is through whiteflies or infected plant materials like seedlings or saplings [KB027].
 
+### What it is
 ### What to do now
-- Use yellow sticky traps for mass trapping of whiteflies [KB028].
-- Remove weed hosts during the growing season and off-season [KB028].
-- Azadirachtin (dosage: 1–2 ml/L water) [KB029].
-- Fatty acid-based plant extracts (dosage: 3 ml/Litre) [KB029].
-- Beauveria bassiana (dosage: 2.5 ml/L water) [KB029].
+* Install 6 – 8 yellow sticky traps per acre field, or use 12 traps per acre for moderate infestation and 15 traps per acre for heavy infestation [KB028, KB032].
+* Removal of weed hosts during the growing season and off season [KB028].
+* Continuous rogueing and destruction of infected plants [KB032].
+* Azadirachtin (dosage: 1–2 ml/L water) [KB029].
+* Acetamiprid 20% SP (dosage: 125 g/acre during May, June, and July) [KB030].
+* Imidacloprid 17.8% SL (dosage: 1 ml/L water) [KB031].
 
 ### How to prevent it
-- Eradicate weeds in fields and surrounding areas [KB032].
-- Practice continuous rogueing of infected plants and destroy affected plants [KB032].
-- Practice crop rotation with non-host crops [KB032].
-- Treat seeds with Imidacloprid 600 FS (5 ml/kg) and Thiamethoxam 25% w/w (250 g/kg seed) [KB032].
-- Avoid growing American cotton near citrus orchards and avoid okra near cotton fields [KB032].
+* Practice crop rotation with non-host crops [KB032].
+* Use seed treatments such as Imidacloprid 600 FS (5 ml/kg) and Thiamethoxam 25% w/w (250 g/kg seed), or Carbosulfan 25% DS (60 g/kg of seeds) [KB032].
+* Avoid growing American cotton near citrus orchards and okra near cotton fields [KB032].
+* Avoid excessive use of nitrogenous fertilizers [KB032].
+* Eradicate weeds, eliminate volunteer perennial cotton, and remove alternate hosts [KB032].
+* Manage planting dates to avoid peak vector populations and encourage sowing of Desi cotton [KB032].
 
 ### When to call an agronomist
-- Call an agronomist if you are unsure, before using chemicals, if the disease is spreading, or if there is no improvement [no context].
+Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
 ### B. Table version (shown without AI)
 
@@ -448,32 +459,28 @@ _Advice shown directly from the knowledge base (no AI text)._
 
 ## A05: Curl Virus (high, uz)
 
-Photo `data/raw/sarcld2024/Original Dataset/Curl Virus/CV00040.jpg`, confidence 0.998, runner-up Leaf Redding. Rows: KB026 KB027 KB028 KB029 KB030 KB031 KB032. Model: gemini-3.5-flash-lite, 8.4 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Curl Virus/CV00040.jpg`, confidence 0.998, runner-up Leaf Redding. Rows: KB026 KB027 KB028 KB029 KB030 KB031 KB032. Model: gemini-3.5-flash-lite, 4.7 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Bu nima
-* Barglar yuqoriga va pastga burraladi, tomirlar yo‘g‘onlashadi [KB026].
-* Kichik tomirlar sariqlashadi va o‘simlik buta ko‘rinishini oladi [KB026].
-* Barglar yaltiroq bo‘lib qolishi yoki qora kuyaga o‘xshash qorayishi mumkin [KB026].
+* Barglar yuqoriga va pastga burraladi, tomirlar yo‘g‘onlashadi va barg ostida o‘simtalar hosil bo‘ladi [KB026].
+* Barglar sariq rangga kiradi, o‘simlik pakana ko‘rinish oladi va kuchini yo‘qotadi [KB026].
 
 ### Hozir nima qilish kerak
-* Maydonga 6 – 8 ta sariq yopishqoq qopqon o‘rnating [KB028].
-* O‘simliklar va ularning atrofidagi begona o‘tlarni yo‘q qiling [KB028].
-* Azadirachtin (dozasi: 1–2 ml/L suv) [KB029].
-* V-Bind (dozasi: 2–3 ml/L suv) [KB029].
-* Acetamiprid 20% SP (dozasi: 125 g/acre may, iyun va iyul oylarida) [KB030].
+* Oqsilchalar uchun har bir akr maydonga 6 – 8 ta sariq yopishqoq qopqon o‘rnating [KB028].
+* O‘simliklar o‘suvchi va o‘suvchi bo‘lmagan mavsumlarda begona o‘tlarni olib tashlang [KB028].
+* Azadirachtin (dosage: 1–2 ml/L water) [KB029]
+* Acetamiprid 20% SP (dosage: 125 g/acre during May, June, and July) [KB030]
+* Imidacloprid 17.8% SL (dosage: 1 ml/L water) [KB031]
 
 ### Qanday oldini olish mumkin
+* Maydonlardagi va uning atrofidagi begona o‘tlarni yo‘qoting [KB032].
 * Kasallangan o‘simliklarni doimiy ravishda yulib tashlang va yo‘q qiling [KB032].
-* Ekishdan oldin urug‘larni Imidacloprid 600 FS (5 ml/kg) va Thiamethoxam 25% w/w (250 g/kg urug‘) bilan dorilang [KB032].
-* Azotli o‘g‘itlarni haddan tashqari ko‘p ishlatishdan saqlaning [KB032].
-* Oqsilchalar mavjud bo‘lganda sintetik piretroidlarni ishlatmang [KB032].
+* O‘rtacha zararkunanda uchun 12 ta, kuchli zararkunanda uchun 15 ta sariq yopishqoq qopqondan foydalaning [KB032].
 
 ### Qachon agronomga murojaat qilish kerak
-* Kasallik tez tarqalsa [KB027].
-* Holat yaxshilanmasa yoki nima qilishni aniq bilmasangiz [kontekstda mavjud emas].
-* Kimyoviy vositalarni ishlatishdan oldin mutaxassis bilan maslahatlashing [kontekstda mavjud emas].
+Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
 ### B. Table version (shown without AI)
 
@@ -582,34 +589,34 @@ _Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt
 
 ## A06: Curl Virus (high, ru)
 
-Photo `data/raw/sarcld2024/Original Dataset/Curl Virus/CV00278.jpg`, confidence 0.943, runner-up Bacterial Blight. Rows: KB026 KB027 KB028 KB029 KB030 KB031 KB032. Model: gemini-3.5-flash-lite, 3.5 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Curl Virus/CV00278.jpg`, confidence 0.943, runner-up Bacterial Blight. Rows: KB026 KB027 KB028 KB029 KB030 KB031 KB032. Model: gemini-3.5-flash-lite, 11.1 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Что это
-* Утолщение жилок, пожелтение и скручивание листьев вверх или вниз [KB026].
-* Появление чашеобразных выростов с нижней стороны листьев, кожистая текстура [KB026].
-* Блестящие листья от медвяной росы или почернение от сажистого грибка, кустистый вид растений [KB026].
+* Утолщение жилок и пожелтение мелких жилок на нижней стороне листьев [KB026].
+* Скручивание листьев вверх и вниз, листья становятся кожистыми [KB026].
+* Растения имеют кустистый вид, снижается их сила роста [KB026].
+* Листья блестящие от медвяной росы или темные от сажистого грибка [KB026].
 
 ### Что делать сейчас
-* Установите желтые липкие ловушки: 6–8 штук на акр [KB028].
+* Используйте желтые липкие ловушки (установите 6–8 штук на акр поля) для массового отлова белокрылок [KB028].
 * Удаляйте сорняки-хозяева в течение сезона [KB028].
-* Используйте разрешенные продукты (до 3 вариантов):
-  * Azadirachtin (дозировка: 1–2 мл/л воды) [KB029].
-  * Imidacloprid 17.8% SL (дозировка: 1 мл/л воды) [KB031].
-  * Acetamiprid 20% SP (дозировка: 0.2 г/л воды) [KB031].
+* Уничтожайте пораженные растения [KB032].
+* Примените Azadirachtin (дозировка: 1–2 мл/л воды) [KB029].
+* Примените Beauveria bassiana (дозировка: 2.5 мл/л воды) [KB029].
+* Примените Acetamiprid 20% SP (дозировка: 125 г/акр в мае, июне и июле) [KB030].
 
 ### Как предотвратить
-* Уничтожайте сорняки и зараженные растения [KB032].
-* Применяйте севооборот с невосприимчивыми культурами [KB032].
-* Проводите обработку семян (например, Imidacloprid 600 FS - 5 мл/кг) [KB032].
-* Избегайте избытка азотных удобрений и выращивания бамии рядом с хлопком [KB032].
+* Уничтожайте сорняки на полях и вокруг них [KB032].
+* Проводите постоянное удаление зараженных растений [KB032].
+* Применяйте севооборот с культурами, которые не являются хозяевами [KB032].
+* Проводите обработку семян Imidacloprid 600 FS (5 мл/кг) и Thiamethoxam 25% w/w (250 г/кг семян) [KB032].
+* Избегайте выращивания американского хлопчатника рядом с цитрусовыми садами [KB032].
+* Избегайте чрезмерного использования азотных удобрений [KB032].
 
 ### Когда обратиться к агроному
-* При быстром распространении симптомов [KB027].
-* Если нет улучшений после принятых мер [KB026].
-* Если вы не уверены в диагнозе [KB026].
-* Перед использованием химических средств [KB030].
+Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
 ### B. Table version (shown without AI)
 
@@ -718,30 +725,33 @@ _Совет показан напрямую из базы знаний (без �
 
 ## A07: Herbicide Growth Damage (high, en)
 
-Photo `data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00150.jpg`, confidence 1.0, runner-up Bacterial Blight. Rows: KB014 KB015 KB016 KB017 KB018. Model: gemini-3.5-flash-lite, 2.2 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00150.jpg`, confidence 1.0, runner-up Bacterial Blight. Rows: KB014 KB015 KB016 KB017 KB018. Model: gemini-3.5-flash-lite, 2.3 s. Safety check: passed.
 
 ### A. AI answer
 
 ### What it is
-- Young, growing leaves fold, bend, or twist, and veins can look parallel [KB014].
-- Leaf color changes to yellow, white, brown, lime, or light green, with red veins [KB014].
-- Blisters form on leaves, causing a 'strapping' or 'witches hands' look, along with stunted growth [KB014].
+* Young leaves fold, bend, or twist, and leaf veins look parallel [KB014].
+* Leaves turn yellow to white and brown, or lime/light green with red veins [KB014].
+* Blisters form, making leaves look strapped or like witches' hands, and growth is stunted [KB014].
 
 ### What to do now
-- Wash foliage with water soon after exposure to help dilute and remove the herbicide [KB016].
-- Consider using carbon-rich soil additives like activated charcoal or biochar [KB018].
-- Fomesafen (very effective in water against weeds but not beneficial for cottonseed) [KB017].
-- Diuron (used as a desiccant to prepare cotton for harvest; can cause injury if applied during heavy rain) [KB017].
-- Fluridone (poses minimal damage potential to cotton but may not control weeds effectively) [KB017].
+* Wash foliage with water soon after exposure to help dilute and remove the herbicide [KB016].
+* Intervene early to help minimize the impact on the crop [KB018].
+* Consider using carbon-rich soil additives like activated charcoal or biochar [KB018].
+* Fomesafen [KB017]
+* Diuron [KB017]
+* Fluridone [KB017]
 
 ### How to prevent it
-- Avoid spraying in windy conditions to prevent drift to other fields [KB018].
-- Limit irrigation events during the first two weeks after planting to avoid activating residual herbicides [KB018].
-- Plant high vigor seed into moist soil [KB016].
-- Use herbicide-tolerant varieties like Roundup Ready or Liberty Link [KB018].
+* Know the type of weed you are dealing with before planning a spray [KB016].
+* Apply herbicides as directed on the label, typically before cotton emergence [KB018].
+* Plant high vigor seed into moist soil and avoid shallow planting [KB016].
+* Avoid spraying in windy conditions to prevent drift, and use drift reducing nozzles [KB018].
+* Avoid over-irrigation by limiting irrigation during the first two weeks after planting [KB018].
+* Use Herbicide-Tolerant Varieties like Roundup Ready or Liberty Link [KB018].
 
 ### When to call an agronomist
-- The CONTEXT does not cover when to call an agronomist.
+Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
 ### B. Table version (shown without AI)
 
@@ -805,30 +815,35 @@ _Advice shown directly from the knowledge base (no AI text)._
 
 ## A08: Herbicide Growth Damage (high, uz)
 
-Photo `data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00068.jpg`, confidence 1.0, runner-up Bacterial Blight. Rows: KB014 KB015 KB016 KB017 KB018. Model: gemini-3.5-flash-lite, 7.5 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00068.jpg`, confidence 1.0, runner-up Bacterial Blight. Rows: KB014 KB015 KB016 KB017 KB018. Model: gemini-3.5-flash-lite, 4.3 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Bu nima
-- Yosh va o'sayotgan barglarda buklanish, burishish yoki qayrilish kuzatiladi [KB014].
-- Barglar deformatsiyalanib, tomirlar to'rsimon emas, balki parallel ko'rinadi [KB014].
-- Barg rangi sariqdan oq va jarranga o'zgaradi, shuningdek ohang och yashil yoki limon rangga kirib, tomirlar qizaradi [KB014].
-- Barg yuzasida pufakchalar paydo bo'lib, ular "tasmasimon" yoki "jodugar qo'llari" ko'rinishini oladi [KB014].
+- Yosh va o'sayotgan barglarda buklanish, qayrilish yoki burishish yuzaga keladi [KB014].
+- Barglar deformatsiyaga uchraydi, tomirlar to'rsimon emas, balki parallel ko'rinadi [KB014].
+- Barg rangi sariqdan oq va qo'ng'ir rangga o'zgaradi [KB014].
+- Barg yuzasida pufakchalar paydo bo'ladi [KB014].
 - O'sishdan qolish va barglarning sarg'ayishi kuzatiladi [KB014].
+- Ohaksimon yoki och yashil rang hamda qizil barg tomirlari paydo bo'ladi [KB014].
 
 ### Hozir nima qilish kerak
-- Ta'sir etgan moddani suyultirish va tozalash uchun ta'sirlangandan keyin barglarni suv bilan yuvish yordam beradi [KB016].
-- Ta'sirni kamaytirish uchun faollashtirilgan ko'mir yoki biochar kabi uglerodga boy tuproq qo'shimchalarini qo'llashni o'ylab ko'ring [KB018].
-- Kontekstda boshqa muayyan mahsulot dozalari ko'rsatilmagan.
+- Ta'sir qilingan barglarni tezda suv bilan yuvish gerbitsidni suyultirish va tozalashga yordam beradi [KB016].
+- Zararni erta bartaraf etish hosilga ta'sirini kamaytirishga yordam beradi [KB018].
+- Fomesafen (suvda begona o'tlarga qarshi juda samarali, lekin chigit uchun foydali emas) [KB017].
+- Diuron (hosil yig'ib olish uchun qurituvchi sifatida ishlatiladi; kuchli yomg'ir paytida qo'llanilsa shikast yetkazishi mumkin) [KB017].
+- Fluridone (g'o'zaga minimal zarar yetkazish ehtimoli bor, lekin begona o'tlarni samarali nazorat qilmasligi mumkin) [KB017].
 
 ### Qanday oldini olish mumkin
-- Paxta barglari keng bargli begona o'tlarga qarshi ishlatiladigan 2,4-D yoki dikambaga juda sezgir [KB015].
-- Nozimgoh sharoitlariga e'tibor bering, begona o't turini oldindan aniqlang [KB016].
-- Shamolli sharoitda purkashdan saqlaning va purkagich uchlarini ishlating [KB018].
-- Ertalabki aralashuvlar zararni kamaytirishga yordam beradi [KB018].
+- Dori sepishni rejalashtirishdan oldin qanday turdagi begona o't bilan ishlayotganingizni aniq bilib oling [KB016].
+- Tavsiya etilgan vaqtlarga amal qiling va ko'chat chiqishidan oldin qo'llang [KB018].
+- Ekishdan keyingi dastlabki ikki hafta ichida sug'orishni cheklang [KB018].
+- Aktivlashtirilgan ko'mir yoki biochar kabi uglerodga boy tuproq qo'shimchalaridan foydalanishni o'ylab ko'ring [KB018].
+- Roundup Ready yoki Liberty Link kabi gerbitsidga chidamli navlardan foydalaning [KB018].
+- Boshqa dalalarga uchib ketishining oldini olish uchun shamolli havoda dori sepmang [KB018].
 
 ### Qachon agronomga murojaat qilish kerak
-- Zarar tarqalsa, yaxshilanish kuzatilmasa yoki nima qilishni bilmay turganda hamda kimyoviy moddalarni ishlatishdan oldin agronomga murojaat qiling. Kontekstda qo'shimcha tafsilotlar mavjud emas.
+Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
 ### B. Table version (shown without AI)
 
@@ -892,26 +907,31 @@ _Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt
 
 ## A09: Herbicide Growth Damage (high, ru)
 
-Photo `data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00037.jpg`, confidence 0.87, runner-up Curl Virus. Rows: KB014 KB015 KB016 KB017 KB018. Model: gemini-3.5-flash-lite, 2.4 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00037.jpg`, confidence 0.87, runner-up Curl Virus. Rows: KB014 KB015 KB016 KB017 KB018. Model: gemini-3.5-flash-lite, 7.7 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Что это
-* Повреждение ростом от гербицидов: молодые листья скручиваются, деформируются, их жилки кажутся параллельными, а цвет меняется на желтый, белый и коричневый [KB014].
-* На листьях появляются вздутия («ведьмины руки»), задержка роста, светло-зеленый цвет и красные прожилки [KB014].
+- У молодых листьев скручиваются и деформируются пластинки, жилки идут параллельно, а не сеткой [KB014].
+- Цвет листьев меняется от желтого до белого и коричневого, появляются вздутия («ведьмины руки») [KB014].
+- Наблюдается замедление роста, желтизна, лаймовый или светло-зеленый оттенок и красные прожилки [KB014].
 
 ### Что делать сейчас
-* Промойте листву водой вскоре после воздействия, чтобы смыть химикат [KB016].
-* Используйте углеродные добавки в почву, такие как активированный уголь или биоуголь [KB018].
-* Обратитесь к раннему вмешательству, чтобы снизить ущерб [KB018].
-* Доступные продукты из контекста (без указания доз, так как дозы не указаны в контексте): Fomesafen [KB017], Diuron [KB017], Fluridone [KB017].
+- Промойте листву водой сразу после воздействия, чтобы смыть гербицид [KB016].
+- Примите меры рано, чтобы снизить ущерб для урожая [KB018].
+- Fomesafen [KB017]
+- Diuron [KB017]
+- Fluridone [KB017]
 
 ### Как предотвратить
-* Применяйте гербициды по инструкции (обычно до появления всходов) и избегайте ветра для защиты от сноса [KB018].
-* Ограничьте полив в первые две недели после посадки и используйте устойчивые сорта [KB018].
+- Учитывайте чувствительность хлопчатника к 2,4-D и дикамбе и применяйте гербициды по инструкции [KB015, KB018].
+- Избегайте ветреной погоды при опрыскивании и используйте форсунки, снижающие снос [KB018].
+- Ограничивайте полив в первые две недели после посадки [KB018].
+- Используйте углеродные добавки в почву, например активированный уголь или биоуголь [KB018].
+- Высаживайте устойчивые к гербицидам сорта [KB018].
 
 ### Когда обратиться к агроному
-* Контекст не содержит данных для этого раздела.
+Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
 ### B. Table version (shown without AI)
 
@@ -975,34 +995,33 @@ _Совет показан напрямую из базы знаний (без �
 
 ## A10: Leaf Hopper Jassids (high, en)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00092.jpg`, confidence 1.0, runner-up Leaf Redding. Rows: KB019 KB020 KB021 KB022 KB023 KB024 KB025. Model: gemini-3.5-flash-lite, 2.2 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00092.jpg`, confidence 1.0, runner-up Leaf Redding. Rows: KB019 KB020 KB021 KB022 KB023 KB024 KB025. Model: gemini-3.5-flash-lite, 19.5 s. Safety check: passed.
 
 ### A. AI answer
 
 ### What it is
-* Green, 3-4 mm large leafhoppers and nymphs suck sap from the underside of leaves [KB019].
-* Tender leaves become yellowish, margins curl downwards, and turn bronze or brick red [KB019].
-* Severe attacks cause crumbled, broken leaves, stunted growth, and reduced yield [KB019].
+- Green, 3-4 mm large leafhoppers and nymphs suck sap from the under surface of leaves [KB019].
+- Tender leaves become yellowish with margins curling downwards; severe cases lead to reddening or bronze coloring, dry crumbled leaves, stunted plant growth, and reduced yield [KB019].
+- Honeydew excretion leaves shiny droplets on leaves or stems that attract ants [KB019].
 
 ### What to do now
-* Setup light traps to monitor broods and attract and kill pests [KB021].
-* Hand-pick and remove eggs or infected plant parts [KB021].
-* Use yellow sticky traps [KB021].
-* Spinosad – fermented soil actinomycete bacteria (dosage: 0.35 ml/L on infected area) [KB022].
-* Neem Seed Kernel Extract 5% (dosage: 25 kg/hectare) [KB022].
-* Aqueous neem seed extract (dosage: 10 g/L sprayed at 10-day intervals) [KB022].
+- Setup light traps to monitor broods and to attract and kill [KB021].
+- Hand-pick and remove eggs or infected plant parts [KB021].
+- Use yellow sticky traps that are very attractive to green leafhoppers [KB021].
+- Promote a good environment for beneficial insects like ladybugs and lacewing [KB021].
+- Spinosad – fermented soil actinomycete bacteria (dosage: 0.35 ml/L on infected area) [KB022].
+- Neem Seed Kernel Extract 5% (dosage: 25 kg/hectare) [KB022].
+- Aqueous neem seed extract (dosage: 10 g/L sprayed at 10-day intervals) [KB022].
 
 ### How to prevent it
-* Choose resistant varieties and practice crop rotation [KB025].
-* Target the favorable growth period in April-May [KB025].
-* Maintain balanced fertilization and avoid excessive nitrogen [KB025].
-* Use early sowing and close spacing [KB025].
+- Choose resistant varieties [KB025].
+- Use crop rotation with species that can resist pests [KB025].
+- Target the favorable growth period for the plant, especially April-May [KB025].
+- Maintain balanced fertilization and avoid excessive nitrogen [KB025].
+- Practice early sowing and close spacing of cotton [KB025].
 
 ### When to call an agronomist
-* Call if the infestation is spreading [not covered in context].
-* Call if there is no improvement [not covered in context].
-* Call if you are unsure [not covered in context].
-* Call before using chemicals [not covered in context].
+Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
 ### B. Table version (shown without AI)
 
@@ -1114,32 +1133,31 @@ _Advice shown directly from the knowledge base (no AI text)._
 
 ## A11: Leaf Hopper Jassids (high, uz)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00202.jpg`, confidence 0.861, runner-up Herbicide Growth Damage. Rows: KB019 KB020 KB021 KB022 KB023 KB024 KB025. Model: gemini-3.5-flash-lite, 6.2 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00202.jpg`, confidence 0.861, runner-up Herbicide Growth Damage. Rows: KB019 KB020 KB021 KB022 KB023 KB024 KB025. Model: gemini-3.5-flash-lite, 19.6 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Bu nima
-- Barglar sariqlasha boshlaydi va chetlari pastga qarab buraladi [KB019].
-- Og'ir zararkunandalik barglarning qizarishiga yoki bronza rangga kirishiga olib keladi [KB019].
-- Barg ostidan shira so'ruvchi yashil, 3-4 mm kattalikdagi sikadalar [KB019].
+- Barglar sarg‘ayib, chetlari pastga qarab buraladi [KB019].
+- Og‘ir zaralanganda barglar qizarib yoki bronza rangga kiradi, quruydi [KB019].
+- Yashil, 3-4 mm kattalikdagi sikadalar barglarning pastki yuzasidan shira so‘radi [KB019].
 
 ### Hozir nima qilish kerak
-- Yorug'lik qopqonlarini o'rnating va sariq yopishqoq qopqonlardan foydalaning [KB021].
-- Zararlangan o'simlik qismlarini qo'lda terib olib tashlang [KB021].
+- Yorug‘lik qopqonlarini o‘rnating, qo‘lda terib oling yoki zararlangan qismlarni olib tashlang [KB021].
+- Sariq yopishqoq qopqonlardan foydalaning [KB021].
 - Spinosad – fermented soil actinomycete bacteria (dosage: 0.35 ml/L on infected area) [KB022].
 - Neem Seed Kernel Extract 5% (dosage: 25 kg/hectare) [KB022].
-- Dimethoate 30 EC (dosage: 1mL/Litre) [KB023].
+- Aqueous neem seed extract (dosage: 10 g/L sprayed at 10-day intervals) [KB022].
 
 ### Qanday oldini olish mumkin
 - Chidamli navlarni tanlash [KB025].
-- O'simlik uchun eng qulay o'sish davri, ayniqsa aprel-may oylari [KB025].
-- Ertalab ekish va g'o'zani yaqin masofada ekish [KB025].
+- Zararkunandalarga qarshilik ko‘rsatadigan turlarni tanlab almashlab ekish [KB025].
+- O‘simlik uchun eng qulay o‘sish davri, ayniqsa aprel-may oylari [KB025].
+- Muvozanatli o‘g‘itlashni saqlash va ayniqsa ortiqcha azot bermaslik [KB025].
+- Ertalab ekish va qandani yaqin masofada joylashtirish [KB025].
 
 ### Qachon agronomga murojaat qilish kerak
-- Zararkunanda tarqalishi kuchayganda [boshqa kontekst yo'q].
-- Ahvol yaxshilanmasa [boshqa kontekst yo'q].
-- Nima qilishni aniq bilmaganingizda [boshqa kontekst yo'q].
-- Kimyoviy moddalarni ishlatishdan oldin [boshqa kontekst yo'q].
+Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
 ### B. Table version (shown without AI)
 
@@ -1251,30 +1269,33 @@ _Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt
 
 ## A12: Leaf Hopper Jassids (high, ru)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00087.jpg`, confidence 0.997, runner-up Leaf Redding. Rows: KB019 KB020 KB021 KB022 KB023 KB024 KB025. Model: gemini-3.5-flash-lite, 2.7 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00087.jpg`, confidence 0.997, runner-up Leaf Redding. Rows: KB019 KB020 KB021 KB022 KB023 KB024 KB025. Model: gemini-3.5-flash-lite, 6.1 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Что это
-* Зеленые цикадки размером 3-4 мм высасывают сок с нижней стороны листьев [KB019].
-* Листья становятся желтоватыми, их края закручиваются вниз, ломаются и сохнут, а также могут приобретать бронзовый или кирпично-красный цвет [KB019].
+* Зеленые цикадки размером 3-4 мм и их личинки высасывают сок с нижней стороны листьев [KB019].
+* Нежные листья желтеют, их края закручиваются вниз, становятся бронзовыми или кирпично-красными [KB019].
+* Появляются липкие капли (медвяная роса), которые привлекают муравьев [KB019].
+* В тяжелых случаях растение отстает в росте, бутоны и коробочки опадают [KB019].
 
 ### Что делать сейчас
-* Установите световые ловушки для контроля и уничтожения вредителей [KB021].
-* Вручную собирайте и удаляйте яйца или зараженные части растений [KB021].
+* Установите световую ловушку для мониторинга и уничтожения цикадок [KB021].
+* Вручную соберите и удалите яйца или зараженные части растений [KB021].
 * Используйте желтые клейкие ловушки [KB021].
-* Применяйте разрешенные средства и дозировки: Spinosad (дозировка: 0.35 мл/л на зараженный участок) [KB022], Neem Seed Kernel Extract 5% (дозировка: 25 кг/гектар) [KB022] или Aqueous neem seed extract (дозировка: 10 г/л с интервалом 10 дней) [KB022].
+* Spinosad – fermented soil actinomycete bacteria (dosage: 0.35 ml/L on infected area) [KB022].
+* Neem Seed Kernel Extract 5% (dosage: 25 kg/hectare) [KB022].
+* Aqueous neem seed extract (dosage: 10 g/L sprayed at 10-day intervals) [KB022].
 
 ### Как предотвратить
-* Выбирайте устойчивые сорта хлопка [KB025].
+* Выбирайте устойчивые сорта хлопчатника [KB025].
 * Используйте севооборот с культурами, устойчивыми к вредителям [KB025].
-* Соблюдайте ранний сев и загущенную посадку [KB025].
+* Соблюдайте благоприятный период роста, особенно апрель-май [KB025].
 * Поддерживайте сбалансированное удобрение и избегайте избытка азота [KB025].
+* Проводите ранний сев и используйте густую посадку [KB025].
 
 ### Когда обратиться к агроному
-* Если повреждения распространяются или нет улучшений.
-* Если вы не уверены в своих действиях.
-* Обязательно проконсультируйтесь перед применением химических препаратов.
+Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
 ### B. Table version (shown without AI)
 
@@ -1386,29 +1407,29 @@ _Совет показан напрямую из базы знаний (без �
 
 ## A13: Leaf Redding (high, en)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00202.jpg`, confidence 1.0, runner-up Leaf Hopper Jassids. Rows: KB056 KB057 KB058 KB059 KB060. Model: gemini-3.5-flash-lite, 7.6 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00202.jpg`, confidence 1.0, runner-up Leaf Hopper Jassids. Rows: KB056 KB057 KB058 KB059 KB060. Model: gemini-3.5-flash-lite, 8.6 s. Safety check: passed.
 
 ### A. AI answer
 
 ### What it is
-* Leaves turn red at the edges, become reddish, dry up, and start to drop [KB056].
-* This happens due to magnesium deficiency, low nitrogen, high day and low night temperatures, water stress, or waterlogging [KB057].
+* Leaves turn red at the edges, slowly become reddish, dry up, and start to drop [KB056].
 
 ### What to do now
-* Provide irrigation immediately if soil moisture is lacking, and make sure water does not stay stagnant [KB058, KB060].
+* Provide irrigation immediately if soil moisture is low [KB058].
 * Apply additional nitrogen to the plants [KB058].
-* Apply timely proper insecticides to control sucking pests like jassid [KB058].
+* Apply proper insecticides on time to control sucking pests, especially jassids [KB058].
 * urea @2% (dosage:Foliar application) [KB059]
 * DAP @2 % and MgSO4@1% (dosage:Foliar application) [KB059]
 * 1 to 1.5 % urea or DAP @ 2% (dosage:spray 2 to 3 times every after 10 days) [KB059]
 
 ### How to prevent it
-* Do azatobacter seed treatment at 30 gm per kg before seed sowing [KB060].
-* Give a dose of chemical fertilisers according to the soil before soil testing [KB060].
-* Select cultivars that are resistant to leaf reddening [KB060].
+* Make sure water does not stay stagnant in one place during irrigation [KB060].
+* Treat seeds with azatobacter at 30 gm per kg before sowing [KB060].
+* Apply chemical fertilizer doses according to the soil test [KB060].
+* Choose cultivars that are resistant to leaf reddening [KB060].
 
 ### When to call an agronomist
-* Call an agronomist if the problem is spreading, if there is no improvement, if you are unsure, or before using chemicals.
+Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
 ### B. Table version (shown without AI)
 
@@ -1464,29 +1485,30 @@ _Advice shown directly from the knowledge base (no AI text)._
 
 ## A14: Leaf Redding (high, uz)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00005.jpg`, confidence 1.0, runner-up Leaf Hopper Jassids. Rows: KB056 KB057 KB058 KB059 KB060. Model: gemini-3.5-flash-lite, 12.4 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00005.jpg`, confidence 1.0, runner-up Leaf Hopper Jassids. Rows: KB056 KB057 KB058 KB059 KB060. Model: gemini-3.5-flash-lite, 10.3 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Bu nima
-Barg chetlari qizarib, asta-sekin qizgʻish tus oladi, quriydi va toʻkila boshlaydi [KB056].
+- Barglarning chetlari qizarib, asta-sekin qizg'ish tus oladi, quriydi va to'kila boshlaydi [KB056].
+- Sabablari: magniy yetishmasligi, tuproq va barglarda azot miqdorining kamligi, kunduzi yuqori va kechasi past harorat, suv yetishmasligi hamda suv bosishi [KB057].
 
 ### Hozir nima qilish kerak
-- Tuproqda namlik yetishmasa, darhol sugʻorishni ta'minlang [KB058].
-- Qoʻshimcha azot berish orqali oʻsimlikni yetarli azot bilan ta'minlang [KB058].
-- Soʻruvchi zararkunandalarga, ayniqsa shirani nazorat qilish uchun oʻz vaqtida tegishli insektitsidlarni qoʻllang [KB058].
-- urea @2% (dosage:Foliar application) [KB059].
-- DAP @2 % and MgSO4@1% (dosage:Foliar application) [KB059].
-- 1 to 1.5 % urea or DAP @ 2% (dosage:spray 2 to 3 times every after 10 days) [KB059].
+- Tuproqda namlik yetishmaganda darhol sug'orishni ta'minlang [KB058].
+- Qo'shimcha azot berish orqali o'simliklarni yetarli miqdorda azot bilan ta'minlang [KB058].
+- So'ruvchi zararkunandalarga, ayniqsa shirani nazorat qilish uchun o'z vaqtida insektitsidlar qo'llang [KB058].
+- urea @2% (dosage:Foliar application) [KB059]
+- DAP @2 % and MgSO4@1% (dosage:Foliar application) [KB059]
+- 1 to 1.5 % urea or DAP @ 2% (dosage:spray 2 to 3 times every after 10 days) [KB059]
 
 ### Qanday oldini olish mumkin
-- Sugʻorish vaqtida suv bir joyda toʻplanib qolmasligiga e'tibor bering [KB060].
-- Urugʻ ekishdan oldin har kg uchun 30 grammdan azotobakter bilan ishlov bering [KB060].
-- Tuproq tahlilidan oldin tuproqqa qarab kimyoviy oʻgʻitlar me'yorini bering [KB060].
+- Sug'orish vaqtida suv bir joyda to'planib qolmasligiga e'tibor bering [KB060].
+- Urug' ekishdan oldin har bir kg uchun 30 grammdan azotobakter bilan urug'larga ishlov berish kerak [KB060].
+- Tuproq tahlilidan oldin tuproqqa qarab kimyoviy o'g'itlar dozasini bering [KB060].
 - Barg qizarishiga chidamli navlarni tanlang [KB060].
 
 ### Qachon agronomga murojaat qilish kerak
-Kasallik tarqalsa, yaxshilanish boʻlmasa, nima qilishni bilmay turganda va kimyoviy moddalarni ishlatishdan oldin agronomsiz boshqa choralar koʻrmang. (Kontekstda bu boʻlim boʻyicha boshqa ma'lumot berilmagan).
+Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
 ### B. Table version (shown without AI)
 
@@ -1542,30 +1564,31 @@ _Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt
 
 ## A15: Leaf Redding (high, ru)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00151.jpg`, confidence 0.995, runner-up Leaf Hopper Jassids. Rows: KB056 KB057 KB058 KB059 KB060. Model: gemini-3.5-flash-lite, 2.2 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00151.jpg`, confidence 0.995, runner-up Leaf Hopper Jassids. Rows: KB056 KB057 KB058 KB059 KB060. Model: gemini-3.5-flash-lite, 5.2 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Что это
-* Края листьев начинают краснеть, постепенно становятся красноватыми, засыхают и опадают [KB056].
-* Причины: нехватка магния, мало азота, жара днем и холод ночью, нехватка воды или застой влаги [KB057].
+* Край листьев начинает краснеть, постепенно становится красноватым, высыхает и начинает опадать [KB056].
+* Причины: нехватка магния и азота в почве, жара днем при холодных ночах, а также нехватка воды или застой влаги [KB057].
 
 ### Что делать сейчас
-* Сразу дайте полив, если почве не хватает влаги [KB058].
-* Внесите азот дополнительно [KB058].
-* Примените инсектициды против сосущих вредителей (особенно цикадок) [KB058].
-* urea @2% (dosage:Foliar application) [KB059].
-* DAP @2 % and MgSO4@1% (dosage:Foliar application) [KB059].
-* 1 to 1.5 % urea or DAP @ 2% (dosage:spray 2 to 3 times every after 10 days) [KB059].
+* Сразу полейте растения, если в почве не хватает влаги [KB058].
+* Внесите достаточное количество азота, дав дополнительную дозу [KB058].
+* Примените вовремя инсектициды против сосущих вредителей (особенно цикадки) [KB058].
+* Разрешенные средства:
+  * urea @2% (дозировка: Foliar application) [KB059]
+  * DAP @2 % and MgSO4@1% (дозировка: Foliar application) [KB059]
+  * 1 to 1.5 % urea or DAP @ 2% (дозировка: spray 2 to 3 times every after 10 days) [KB059]
 
 ### Как предотвратить
-* Не допускайте застоя воды при поливе [KB060].
+* Следите, чтобы вода не застаивалась в одном месте при поливе [KB060].
 * Перед посевом обработайте семена азотобактером (30 г на кг) [KB060].
-* Сделайте анализ почвы и внесите удобрения по его результатам [KB060].
+* Внесите химические удобрения по результатам анализа почвы [KB060].
 * Выбирайте сорта, устойчивые к покраснению листьев [KB060].
 
 ### Когда обратиться к агроному
-* Обратитесь к агроному при сильном распространении симптомов, отсутствии улучшений, сомнениях или перед использованием химикатов.
+Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
 ### B. Table version (shown without AI)
 
@@ -1621,30 +1644,38 @@ _Совет показан напрямую из базы знаний (без �
 
 ## A16: Leaf Variegation (high, en)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00026.jpg`, confidence 0.993, runner-up Healthy Leaf. Rows: KB061 KB062 KB063 KB064 KB065 KB066. Model: gemini-3.5-flash-lite, 6.9 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00026.jpg`, confidence 0.993, runner-up Healthy Leaf. Rows: KB061 KB062 KB063 KB064 KB065 KB066. Model: gemini-3.5-flash-lite, 2.9 s. Safety check: passed.
 
 ### A. AI answer
 
 ### What it is
-* Uneven white to yellow discoloration of portions of leaves and sometimes stems [KB061].
-* Irregular color patterns (white/yellow/green mosaic) and loss of uniform green coloration [KB061].
-* Can lead to stunted growth [KB061].
+- Uneven white to yellow discoloration of leaf and sometimes stem portions [KB061].
+- Veins can discolor while leaf tissue stays dark green, and lack of chlorophyll causes stunted growth [KB061].
+- Albino or yellow leaf margins, irregular color patterns, and loss of uniform green coloration [KB061].
+- Caused by lack of chlorophyll, genetic or physiologic abnormality, low temperature (10°C and below), cold stress, viral infections, nutrient imbalance, environmental stress, or medium to low light [KB062].
 
 ### What to do now
-* Remove and destroy infected plants to reduce sources of viral and bacterial inoculum [KB063].
-* Control vector populations through physical barriers or traps to reduce disease spread [KB063].
-* Maintain field sanitation by removing plant debris that can harbor pathogens [KB063].
-* No biological treatment are available to treat it [KB064].
-* Leaf variegation itself does not respond to fungicides as it is not a fungal disease [KB065].
+- Remove and destroy infected plants to reduce viral and bacterial sources [KB063].
+- Control vectors with physical barriers or traps [KB063].
+- Maintain field sanitation by removing plant debris [KB063].
+- Early detection via visual inspection and field-level monitoring [KB063].
+- Use light control shade percentage [KB063].
+- Digital quantification using Photoshop for pattern analysis [KB063].
+- No biological treatments are available [KB064].
+- Does not respond to fungicides as it is not a fungal disease [KB065].
 
 ### How to prevent it
-* Use certified seeds from known varieties/hybrids [KB066].
-* Be sure that the seeds are free of genetic abnormalities [KB066].
-* Avoid stress conditions and manage nutrients [KB066].
-* Maintain consistent light conditions and avoid light stress [KB066].
+- Use certified seeds from known varieties/hybrids free of genetic abnormalities [KB066].
+- Exploit natural variegation for cold resistance and use variegated cultivars like "Variegatum" for cold climates [KB066].
+- Avoid stress conditions and manage nutrients [KB066].
+- Use AI-based disease detection tools for early control [KB066].
+- Maintain consistent light conditions and avoid light stress [KB066].
+- Use for breeding and selection of variegated cultivars [KB066].
+- Not preventable agronomically [KB066].
+- Useful for studying heteroplasmy and variegation genetics [KB066].
 
 ### When to call an agronomist
-* Call an agronomist if you see the disease spreading, notice no improvement, or are unsure. Always consult an expert before using chemicals.
+Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
 ### B. Table version (shown without AI)
 
@@ -1718,31 +1749,33 @@ _Advice shown directly from the knowledge base (no AI text)._
 
 ## A17: Leaf Variegation (high, uz)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00029.jpg`, confidence 1.0, runner-up Healthy Leaf. Rows: KB061 KB062 KB063 KB064 KB065 KB066. Model: gemini-3.5-flash-lite, 7.4 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00029.jpg`, confidence 1.0, runner-up Healthy Leaf. Rows: KB061 KB062 KB063 KB064 KB065 KB066. Model: gemini-3.5-flash-lite, 13.1 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Bu nima
-- Barglarda oq, sariq yoki yashil ranglarning notekis aralashishi, ya'ni barg ola-bulaligi kuzatiladi [KB061].
-- Barg toʻqimalarining ayrim qismlarida xlorofill pigmentining yetishmasligi yuzaga keladi [KB062].
+- Barglarda va ba'zan poyalarda notekis oqdan sariq ranggacha bo'lgan o'zgarishlar kuzatiladi [KB061].
+- Ba'zi tomirlar rangini yo'qotib, barg to'qimasi to'q yashil bo'lib qolishi mumkin [KB061].
+- Xlorofil yetishmasligi o'sishdan ortda qolishga olib kelishi mumkin [KB061].
+- Oq/sariq/yashil mozaika kabi tartibsiz rang naqshlari, yo'llar va dog'lar paydo bo'ladi [KB061].
 
 ### Hozir nima qilish kerak
-- Kasallangan oʻsimliklarni yigʻib olib yoʻq qiling [KB063].
-- Kasallik tarqalishini kamaytirish uchun toʻsiqlar yoki tuzoqlar yordamida zararkunandalar populyatsiyasini nazorat qiling [KB063].
-- Oʻsimlik qoldiqlarini tozalash orqali dalada tozalikni saqlang [KB063].
-- KONTEKSTDA bu muammo uchun hech qanday kimyoviy mahsulotlar, dorilar yoki meʼyorlar mavjud emas [KB064, KB065].
+- Infeksiyalangan o'simliklarni olib tashlang va yo'q qiling [KB063].
+- Fizik to'siqlar yoki tuzoqlar yordamida vektor populyatsiyasini nazorat qiling [KB063].
+- O'simlik qoldiqlarini tozalash orqali dalada tozalikni saqlang [KB063].
+- Vizual tekshiruv va dala nazorati orqali erta aniqlang [KB063].
+- Kontekstda bu muammo uchun kimyoviy preparatlar, fungitsidlar yoki biologik vositalar ko'rsatilmagan [KB064, KB065].
 
 ### Qanday oldini olish mumkin
 - Ma'lum navlar va duragaylarning sertifikatlangan urug'laridan foydalaning [KB066].
 - Urug'larda irsiy nuqsonlar yo'qligiga ishonch hosil qiling [KB066].
-- Stress sharoitlaridan saqlaning va ozuqa moddalarini boshqaring [KB066].
-- Doimiy yorug'lik sharoitlarini saqlang [KB066].
+- Stress sharoitlaridan saqlaning [KB066].
+- Oziq moddalarni boshqaring [KB066].
+- Barqaror yorug'lik sharoitlarini saqlang [KB066].
+- Kontekstga ko'ra bu holat agronomik jihatdan oldini olib bo'lmaydigan holat ham bo'lishi mumkin [KB066].
 
 ### Qachon agronomga murojaat qilish kerak
-- Kasallik tarqalsa [KB063].
-- Yaxshilanish kuzatilmasa.
-- Nima qilishni aniq bilmasangiz.
-- Kimyoviy moddalarni ishlatishdan oldin agronomga murojaat qiling.
+Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
 ### B. Table version (shown without AI)
 
@@ -1816,27 +1849,30 @@ _Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt
 
 ## A18: Leaf Variegation (high, ru)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00043.jpg`, confidence 1.0, runner-up Leaf Hopper Jassids. Rows: KB061 KB062 KB063 KB064 KB065 KB066. Model: gemini-3.5-flash-lite, 2.0 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00043.jpg`, confidence 1.0, runner-up Leaf Hopper Jassids. Rows: KB061 KB062 KB063 KB064 KB065 KB066. Model: gemini-3.5-flash-lite, 2.6 s. Safety check: passed.
 
 ### A. AI answer
 
 ### Что это
-На хлопчатнике наблюдается пестролистность: неравномерное белое или желтое обесцвечивание листьев и стеблей, а также мозаичный рисунок из белых, кремовых или желтых полос и пятен [KB061]. Это происходит из-за нехватки хлорофилла, генетических нарушений, низких температур, дефицита питательных веществ или вирусов [KB062].
+* Неравномерное изменение цвета листьев (от белого и желтого до зеленого), полосы, пятна и мозаичный рисунок [KB061].
+* Жилки могут менять цвет, а отсутствие хлорофилла ведет к замедлению роста [KB061].
+* Причины: нехватка хлорофилла, генетические или физиологические нарушения, низкие температуры (10°C и ниже), стресс, вирусы и дефицит питания [KB062].
 
 ### Что делать сейчас
-* Удалите и уничтожьте зараженные растения, чтобы уменьшить распространение инфекции [KB063].
+* Удалите и уничтожьте зараженные растения, чтобы уменьшить число источников инфекции [KB063].
 * Контролируйте вредителей-переносчиков с помощью физических барьеров или ловушек [KB063].
-* Поддерживайте чистоту поля и убирайте растительные остатки [KB063].
-* Биологическое лечение, фунгициды и химические продукты для лечения пестролистности в контексте не указаны [KB064, KB065].
+* Соблюдайте чистоту поля и убирайте растительные остатки [KB063].
+* Проводите раннее обнаружение путем визуального осмотра [KB063].
+* Биологические меры и фунгициды недоступны или неэффективны, так как это не грибковое заболевание [KB064, KB065].
 
 ### Как предотвратить
 * Используйте сертифицированные семена известных сортов и гибридов без генетических аномалий [KB066].
-* Избегайте стрессовых условий и управляйте питанием растений [KB066].
-* Поддерживайте постоянное освещение и избегайте светового стресса [KB066].
-* Используйте раннее обнаружение с помощью визуального осмотра [KB063].
+* Управляйте питанием растений и избегайте стрессовых условий [KB066].
+* Поддерживайте стабильное освещение и избегайте светового стресса [KB066].
+* В контексте нет других данных о предотвращении агрономическими методами [KB066].
 
 ### Когда обратиться к агроному
-Обратитесь к агроному при активном распространении симптомов, отсутствии улучшений, если вы не уверены в причинах проблемы, а также перед использованием любых химических средств. Контекст не содержит информации об этом.
+Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
 ### B. Table version (shown without AI)
 
@@ -1910,18 +1946,19 @@ _Совет показан напрямую из базы знаний (без �
 
 ## A19: Leaf Redding (medium, en)
 
-Photo `data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00135.jpg`, confidence 0.628, runner-up Leaf Hopper Jassids. Rows: KB056 KB019. Model: gemini-3.5-flash-lite, 5.3 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00135.jpg`, confidence 0.628, runner-up Leaf Hopper Jassids. Rows: KB056 KB019. Model: gemini-3.5-flash-lite, 3.5 s. Safety check: passed.
 
 ### A. AI answer
 
 Possibly **Leaf reddening** or **Leafhoppers (jassids)**. Compare the leaf with these signs:
 
-* Leaf Redding causes leaves to turn red, dry up, and drop starting from the edges [KB056].
-* Leaf Hopper Jassids make tender leaves yellowish with margins that curl downwards [KB019].
-* Severe Leaf Hopper Jassids can also cause leaves to become bronze or brick red, crumbled, broken, and dry [KB019].
-* Leaf Hopper Jassids may show shiny sticky droplets of honeydew on leaves or stems [KB019].
+* Leaf Redding starts with leaves turning red at the edges, which slowly become reddish, dry, and drop [KB056].
+* Leaf Hopper Jassids first make tender leaves yellowish with margins curling downwards [KB019].
+* Severe Leaf Hopper Jassids infestations lead to leaves turning bronze or brick red [KB019].
+* Leaf Hopper Jassids can also cause leaves to turn yellowish, then brownish starting from the margins [KB019].
+* Leaf Hopper Jassids curled leaf margins can crumble and break, leaving the leaves dry [KB019].
 
-Please take another photo or ask an agronomist.
+Take another photo or ask an agronomist.
 
 ### B. Table version (shown without AI)
 
@@ -1950,24 +1987,24 @@ _Advice shown directly from the knowledge base (no AI text)._
 
 ## A20: Bacterial Blight (medium, ru)
 
-Photo `data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00167.jpg`, confidence 0.527, runner-up Leaf Hopper Jassids. Rows: KB007 KB019. Model: gemini-3.5-flash-lite, 1.8 s. Safety check: passed.
+Photo `data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00167.jpg`, confidence 0.527, runner-up Leaf Hopper Jassids. Rows: KB007 KB019. Model: gemini-3.5-flash-lite, 8.7 s. Safety check: passed.
 
 ### A. AI answer
 
-Возможно, **Бактериальный ожог (гоммоз)** или **Цикадки (джассиды)**. Сравните лист с этими признаками:
+Возможно, **Бактериальный ожог (гоммоз, угловатая пятнистость)** или **Цикадки (джассиды)**. Сравните лист с этими признаками:
 
-* Бактериальный ожог: появляются водянистые пятна, которые становятся коричневыми, приобретают угловатую форму и ограничены жилками [KB007].
-* Бактериальный ожог: пятна на верхней стороне листьев могут быть окружены желтым ореолом и становиться красными [KB007].
-* Цикадки (Jassids): молодые листья желтеют, их края скручиваются вниз, крошатся и ломаются, делая листья сухими [KB019].
-* Цикадки (Jassids): сильное заражение приводит к тому, что листья становятся бронзовыми или кирпично-красными, а также может появляться липкое вещество (медвяная роса) [KB019].
+* Бактериальный ожог вызывает появление на листьях водянистых пятен, которые позже становятся коричневыми и приобретают угловатую форму [KB007].
+* Пятна при бактериальном ожоге ограничены жилками и появляются с обеих сторон, а на верхней стороне могут быть окружены желтым ореолом [KB007].
+* При повреждении цикадками-яссидами нежные листья желтеют, их края закручиваются вниз, крошатся и ломаются, оставляя листья сухими [KB019].
+* При сильном заражении цикадками листья становятся бронзовыми или кирпично-красными, а также могут выделять липкую медвяную росу [KB019].
 
 Сделайте еще одно фото или обратитесь к агроному.
 
 ### B. Table version (shown without AI)
 
-Возможно, **Бактериальный ожог (гоммоз)** или **Цикадки (джассиды)**. Сравните лист с этими признаками:
+Возможно, **Бактериальный ожог (гоммоз, угловатая пятнистость)** или **Цикадки (джассиды)**. Сравните лист с этими признаками:
 
-**Бактериальный ожог (гоммоз)**
+**Бактериальный ожог (гоммоз, угловатая пятнистость)**
 - water-soaked lesions on leaves, which later turn brown and develop a characteristic angular shape
 - the lesions may expand, coalesce, and lead to defoliation
 - spots are restricted by veins and veinlets and will appear on both sides.

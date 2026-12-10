@@ -37,10 +37,10 @@ Thresholds: high if top-1 ≥ 0.7538 (≥ 98% accuracy on validation); low if < 
 ## Advice: automatic checks (20 cases)
 | group | cases | llm_answered | passed_safety_check | cites_rows | cites_only_retrieved_rows | has_4_headings_high | median_seconds | median_words |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| all | 20 | 20 | 20 | 20 | 20 | 18/18 | 4.6 | 166 |
-| en | 7 | 7 | 7 | 7 | 7 | 6/6 | 5.3 | 191 |
-| ru | 7 | 7 | 7 | 7 | 7 | 6/6 | 2.4 | 157 |
-| uz | 6 | 6 | 6 | 6 | 6 | 6/6 | 7.4 | 161 |
+| all | 20 | 20 | 20 | 20 | 20 | 18/18 | 6.6 | 197 |
+| en | 7 | 7 | 7 | 7 | 7 | 6/6 | 3.5 | 240 |
+| ru | 7 | 7 | 7 | 7 | 7 | 6/6 | 7.7 | 189 |
+| uz | 6 | 6 | 6 | 6 | 6 | 6/6 | 8.2 | 193 |
 
 ## Figures
 | File | Shows |
