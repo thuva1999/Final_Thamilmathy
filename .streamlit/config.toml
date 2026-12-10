@@ -1,0 +1,6 @@
+[theme]
+base = "light"
+primaryColor = "#2e7d32"
+
+[server]
+maxUploadSize = 20   # MB; phone photos are usually 2-8 MB

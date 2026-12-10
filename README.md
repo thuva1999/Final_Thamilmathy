@@ -36,6 +36,14 @@ python src/check_setup.py
 If PowerShell blocks `Activate.ps1`, run this once:
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
+## Run the app
+```powershell
+streamlit run app.py
+```
+It opens at http://localhost:8501. It needs `models/cottoncare_model.pt` (made by
+`src/train_cnn.py` + `src/evaluate.py`). Without an LLM key the advice is shown
+directly from the knowledge base.
+
 ## Datasets (download by hand; images are not in this repo)
 Download each dataset from Mendeley Data and unzip it into the folder shown. Keep the folder names inside the zip as they are.
 

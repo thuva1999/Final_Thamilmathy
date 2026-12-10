@@ -1,0 +1,74 @@
+"""Step 7 helper: load the final CottonCare model and classify one photo.
+
+Used by app.py. Kept separate from train_cnn.py so the app does not need the
+training code (and does not download ImageNet weights on every start).
+
+  model, info = load_model()
+  top, band = classify(image, model, info)
+    top  : list of (class name, probability), best first (3 entries)
+    band : "high", "medium" or "low" (confidence rule from Step 5)
+"""
+import json
+from pathlib import Path
+
+import torch
+from PIL import Image, ImageOps
+from torch import nn
+from torchvision import models, transforms
+
+ROOT = Path(__file__).resolve().parent.parent
+MODEL_FILE = ROOT / "models/cottoncare_model.pt"
+INFO_FILE = ROOT / "models/model_info.json"
+
+
+def load_model():
+    """The saved network (eval mode) + model_info.json (classes, thresholds, metrics)."""
+    info = json.loads(INFO_FILE.read_text(encoding="utf-8"))
+    ckpt = torch.load(MODEL_FILE, map_location="cpu", weights_only=False)  # our own file
+    if ckpt["arch"] == "small":
+        model = models.mobilenet_v3_small(weights=None)
+    else:
+        model = models.mobilenet_v3_large(weights=None)
+    model.classifier[3] = nn.Linear(model.classifier[3].in_features, len(ckpt["classes"]))
+    model.load_state_dict(ckpt["state_dict"])
+    model.eval()
+    info["transform"] = transforms.Compose([
+        transforms.Resize((ckpt["img_size"], ckpt["img_size"])),
+        transforms.ToTensor(),
+        transforms.Normalize(ckpt["mean"], ckpt["std"]),
+    ])
+    info["classes"] = ckpt["classes"]
+    return model, info
+
+
+def confidence_band(confidence, thresholds):
+    """Same rule as Step 5: high / medium / low."""
+    if confidence >= thresholds["high"]:
+        return "high"
+    if confidence < thresholds["low"]:
+        return "low"
+    return "medium"
+
+
+def prepare(image):
+    """Phone photos: apply the EXIF rotation and convert to RGB."""
+    return ImageOps.exif_transpose(image).convert("RGB")
+
+
+@torch.no_grad()
+def classify(image: Image.Image, model, info, k=3):
+    """Top-k classes with probabilities, and the confidence band of the best one."""
+    x = info["transform"](prepare(image)).unsqueeze(0)
+    probs = torch.softmax(model(x), dim=1)[0]
+    values, idx = probs.topk(k)
+    top = [(info["classes"][i], float(p)) for p, i in zip(values, idx)]
+    return top, confidence_band(top[0][1], info["thresholds"])
+
+
+if __name__ == "__main__":
+    # Quick check: python src/classifier.py path/to/leaf.jpg
+    import sys
+    model, info = load_model()
+    with Image.open(sys.argv[1]) as img:
+        top, band = classify(img, model, info)
+    print(band, [(c, round(p, 3)) for c, p in top])

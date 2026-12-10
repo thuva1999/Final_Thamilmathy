@@ -100,7 +100,12 @@ Final_Thamilmathy/
 ---
 
 ## Progress log and facts found (Claude updates this)
-**NEXT: Step 7 (Streamlit app).** Gemini key is in `.env` (never commit it).
+**NEXT: user tests Step 7, then Step 8 (advice evaluation CSV + report figures).** Gemini key is in `.env` (never commit it).
+
+- **2026-12-10, Step 7 (app.py, src/classifier.py, .streamlit/config.toml)** built and tested headless (AppTest): high-band photo → Gemini 4-part advice with KB row ids; healthy photo in Uzbek → fixed message; no exceptions in en/uz/ru or on About page.
+  - `src/classifier.py`: loads `models/cottoncare_model.pt` without downloading ImageNet weights, applies EXIF rotation, returns top-3 + band.
+  - App: sidebar language (en/uz/ru) + pages (Check a leaf / About); photo tip; camera or upload tabs; result card coloured by band (high = class + confidence + runner-up; medium = "A or B"; low = retake); top-3 bars; advice cached per (result, language); source rows + citation; disclaimer; photos saved to `uploads/` only if the box is ticked. About page (English) has the method, results, EWU limitation, privacy and the 3 DOIs.
+  - For deployment: the key can come from `st.secrets["LLM_API_KEY"]` (copied into the environment).
 
 - **2026-11-24, Step 6 tested with Gemini.** New free keys cannot use gemini-2.5-*; models that exist for this key: 3.5-flash(-lite), 3.6/3.7/3.8-flash, 3.1-flash-lite. Free tier is often overloaded (503/504), so advisor tries `gemini-3.5-flash-lite` first (fast), retries busy models once, 20 s per request, 45 s total, then falls back to table rows. Working LLM answers seen in English and Russian; lite model makes occasional small language slips (e.g. Russian typos) - note for the Step 8 advice rating.
 
