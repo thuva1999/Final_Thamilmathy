@@ -283,7 +283,7 @@ rows removed, typos in the feature names fixed, row ids (KB001–KB071) added, a
 each feature grouped into "what it is / what to do now / how to prevent it". The dataset
 authors do not endorse this app.
 
-Code: [github.com/thuva1999/Final_Thamilmathy](https://github.com/thuva1999/Final_Thamilmathy)
+Live app: [https://cottoncare.streamlit.app/](https://cottoncare.streamlit.app/) · Code: [github.com/thuva1999/Final_Thamilmathy](https://github.com/thuva1999/Final_Thamilmathy)
 """)
 
 

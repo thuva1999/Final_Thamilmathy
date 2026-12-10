@@ -100,7 +100,9 @@ Final_Thamilmathy/
 ---
 
 ## Progress log and facts found (Claude updates this)
-**NEXT: user deploys on Streamlit Community Cloud (README "Deploy" section), then tests the live link on a phone; user still rates the 20 advice cases.** Gemini key is in `.env` (never commit it).
+**NEXT: all 9 steps done. Open items: user rates the 20 advice cases, app screenshots for the report, native-speaker check of uz/ru, name in proposal.** Gemini key is in `.env` (never commit it).
+
+- **2026-12-10, deployed** by the user on Streamlit Community Cloud: https://cottoncare.streamlit.app/ (health check OK). Link added to README and About page.
 
 - **2026-12-10, Step 9 (deployment prep)** done in the repo; the click-through on share.streamlit.io must be done by the user (GitHub login).
   - Licences checked via the Mendeley public API: all 3 datasets are **CC BY 4.0**. Real title of the treatment dataset: "A Comprehensive Dataset of Cotton Plant Diseases for National Disease Identification and Treatment Guidance" (now used in SOURCE, README, About page). About page has a Licence section (changes made, no endorsement) and notes that saved photos online live only on the server's temporary disk.

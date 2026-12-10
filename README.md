@@ -6,6 +6,9 @@ A first-check assistant for cotton farmers in Uzbekistan. Take or upload a photo
 
 CSAI-3210 Introduction to AI, final project, Webster University in Tashkent (Fall 2026).
 
+
+**Live app:** [https://cottoncare.streamlit.app/](https://cottoncare.streamlit.app/) (works in a phone browser)
+
 ## How it works
 1. **Computer vision:** a fine-tuned MobileNetV3 (PyTorch, ImageNet weights) classifies the leaf photo and gives its top 3 classes with confidence.
 2. **Confidence rule:** a threshold chosen on the validation set decides between a *diagnosis*, a *"possibly A or B"* answer, or *"please take a clearer photo"*.
