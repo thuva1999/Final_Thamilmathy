@@ -1,0 +1,22 @@
+# Everything for the full project on your laptop (app + training + evaluation + report)
+-r requirements.txt
+
+openpyxl          # reads the treatment table if it is an Excel file
+
+# Classical ML baselines and image features (colour histograms, LBP/GLCM)
+scikit-learn
+scikit-image
+
+# Plots for the report
+matplotlib
+
+# Duplicate / near-duplicate image check (perceptual hash)
+imagehash
+
+# RAG backup: sentence embeddings for knowledge-base search
+sentence-transformers
+
+# Proposal documents (report/ folder)
+reportlab
+pypdfium2
+python-docx

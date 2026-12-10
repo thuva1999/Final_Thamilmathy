@@ -1,31 +1,17 @@
-# CPU-only PyTorch wheels (smaller download, no GPU needed)
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
-torchvision
+# Libraries the APP needs (Streamlit Community Cloud installs this file).
+# For training, evaluation and report figures use: pip install -r requirements-dev.txt
 
-# Data and maths
+# CPU-only PyTorch wheels (much smaller than the default GPU build)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.*          # same version the model was trained with
+torchvision==0.29.*
+
 numpy
 pandas
-openpyxl          # reads the treatment table if it is an Excel file
 pillow
-
-# Classical ML baselines and image features (colour histograms, LBP/GLCM)
-scikit-learn
-scikit-image
-
-# Plots for the report
-matplotlib
-
-# Duplicate / near-duplicate image check (perceptual hash)
-imagehash
-
-# Web app
 streamlit
 
-# RAG: sentence embeddings for knowledge-base search
-sentence-transformers
-
-# Reads the API key from .env
+# Reads the API key from .env (on Streamlit Cloud the key comes from "Secrets")
 python-dotenv
 
 # LLM client: Google Gemini free tier (used only inside src/advisor.py)

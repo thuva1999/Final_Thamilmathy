@@ -260,7 +260,8 @@ def about_page():
 
 ### Privacy
 Photos are processed in memory and are **not saved** unless you tick
-"allow saving my photo to improve the model".
+"allow saving my photo to improve the model". In the online version, saved photos
+are kept only on the server's temporary disk and are deleted when the app restarts.
 
 ### Datasets (please cite)
 1. *SAR-CLD-2024: cotton leaf disease dataset.* Daffodil International University.
@@ -269,9 +270,18 @@ Photos are processed in memory and are **not saved** unless you tick
 2. *Cotton Leaf Image Dataset for Disease Classification.* East West University.
    Mendeley Data, 2025. DOI [10.17632/t9hgvk2h9p.1](https://doi.org/10.17632/t9hgvk2h9p.1).
    Used as an external test set.
-3. *Cotton disease treatment dataset.* Mendeley Data, 2025.
+3. *A Comprehensive Dataset of Cotton Plant Diseases for National Disease Identification and Treatment Guidance* (cotton disease treatment dataset). Mendeley Data, 2025.
    DOI [10.17632/533j2mzd4s.1](https://doi.org/10.17632/533j2mzd4s.1).
    Used as the knowledge base for the advice.
+
+### Licence
+All three datasets are published under
+[Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+**Changes made:** the image datasets were only used to train and test the model (no images
+are shown or shared by this app). The treatment table is shown in a cleaned form: empty
+rows removed, typos in the feature names fixed, row ids (KB001–KB071) added, and
+each feature grouped into "what it is / what to do now / how to prevent it". The dataset
+authors do not endorse this app.
 
 Code: [github.com/thuva1999/Final_Thamilmathy](https://github.com/thuva1999/Final_Thamilmathy)
 """)

@@ -35,7 +35,7 @@ def check_libraries():
             module = importlib.import_module(name)
             print(f"  OK       {name} {getattr(module, '__version__', '')}")
         except ImportError:
-            print(f"  MISSING  {name}  -> run: pip install -r requirements.txt")
+            print(f"  MISSING  {name}  -> run: pip install -r requirements-dev.txt")
             ok = False
     return ok
 

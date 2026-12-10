@@ -25,7 +25,7 @@ py -3.14 -m venv .venv
 
 # 4. Install the libraries
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # app only: requirements.txt
 
 # 5. (Optional) LLM key: copy the example and put your key inside
 Copy-Item .env.example .env
@@ -44,6 +44,27 @@ It opens at http://localhost:8501. It needs `models/cottoncare_model.pt` (made b
 `src/train_cnn.py` + `src/evaluate.py`). Without an LLM key the advice is shown
 directly from the knowledge base.
 
+## Deploy (Streamlit Community Cloud, free)
+The repo already holds everything the app needs online: `app.py`, `src/`,
+`models/cottoncare_model.pt` + `models/model_info.json`, `data/knowledge_base.csv`,
+`.streamlit/config.toml` and the app-only `requirements.txt`. No images are uploaded.
+
+1. Go to https://share.streamlit.io and sign in with the GitHub account that owns this repo.
+2. **Create app** → **Deploy a public app from GitHub**:
+   repository `thuva1999/Final_Thamilmathy`, branch `main`, main file `app.py`;
+   choose an app URL, e.g. `cottoncare`.
+3. **Advanced settings**: Python version **3.12**. In **Secrets** paste
+   (with your own key):
+   ```toml
+   LLM_API_KEY = "your-gemini-key"
+   ```
+4. **Deploy**. The first build takes about 5–10 minutes (PyTorch download).
+
+Notes: everyone who uses the public app uses your free Gemini quota (do not enable
+billing on that key); when the quota is used up the app shows the knowledge-base
+rows instead. A free app sleeps after some days without visitors; opening the link
+wakes it up in about a minute.
+
 ## Datasets (download by hand; images are not in this repo)
 Download each dataset from Mendeley Data and unzip it into the folder shown. Keep the folder names inside the zip as they are.
 
@@ -60,9 +81,9 @@ Please cite these datasets if you use this project. Copy the full author list fr
 
 1. *SAR-CLD-2024* (cotton leaf disease dataset). Daffodil International University. Mendeley Data, 2024. DOI: [10.17632/b3jy2p6k8w](https://doi.org/10.17632/b3jy2p6k8w). Described in *Data in Brief*, 2024.
 2. *Cotton Leaf Image Dataset for Disease Classification.* East West University. Mendeley Data, 2025. DOI: [10.17632/t9hgvk2h9p.1](https://doi.org/10.17632/t9hgvk2h9p.1).
-3. *Cotton disease treatment dataset.* Mendeley Data, 2025. DOI: [10.17632/533j2mzd4s.1](https://doi.org/10.17632/533j2mzd4s.1).
+3. *A Comprehensive Dataset of Cotton Plant Diseases for National Disease Identification and Treatment Guidance* (cotton disease treatment dataset). Mendeley Data, 2025. DOI: [10.17632/533j2mzd4s.1](https://doi.org/10.17632/533j2mzd4s.1).
 
-Licences: see each dataset's Mendeley page. These datasets are only downloaded and cited here; they are not redistributed.
+Licence: all three datasets are **CC BY 4.0** (checked on Mendeley Data, 2026-12-10). No images are in this repo or in the app. The treatment table is redistributed in cleaned form as `data/knowledge_base.csv`. Changes made: empty rows removed, feature-name typos fixed, row ids KB001–KB071 added, features grouped into advice parts.
 
 ## Project structure
 ```

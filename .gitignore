@@ -1,10 +1,11 @@
-﻿# Python / virtual environment
+# Python / virtual environment
 .venv/
 __pycache__/
 *.pyc
 
 # Secrets (API keys)
 .env
+.streamlit/secrets.toml
 
 # Datasets: images are never committed
 data/raw/
@@ -14,9 +15,10 @@ Original Dataset/
 Cotton Leaf Image Dataset*/
 SAR-CLD-2024*/
 
-# Trained model weights (big files; added only at deployment step)
+# Trained model weights: only the final app model is committed (5.9 MB, needed online)
 models/*.pt
 models/*.pth
+!models/cottoncare_model.pt
 
 # Photos uploaded by app users
 uploads/

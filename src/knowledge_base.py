@@ -1,6 +1,6 @@
 """Step 6a: knowledge base for the advice (RAG retrieval part).
 
-Source: "Cotton disease treatment dataset", Mendeley Data 2025, DOI 10.17632/533j2mzd4s.1
+Source: "A Comprehensive Dataset of Cotton Plant Diseases for National Disease Identification and Treatment Guidance" (cotton disease treatment dataset), Mendeley Data 2025, DOI 10.17632/533j2mzd4s.1
 (table with columns Disease, Feature, Description).
 
 What this module does:
@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data/raw/treatment"
 KB_FILE = ROOT / "data/knowledge_base.csv"
 
-SOURCE = ("Cotton disease treatment dataset, Mendeley Data (2025), "
+SOURCE = ("A Comprehensive Dataset of Cotton Plant Diseases for National Disease "
+          "Identification and Treatment Guidance, Mendeley Data (2025), CC BY 4.0, "
           "DOI 10.17632/533j2mzd4s.1")
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 MIN_SIMILARITY = 0.35   # embedding backup: below this, no match is returned
