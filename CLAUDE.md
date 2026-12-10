@@ -102,6 +102,8 @@ Final_Thamilmathy/
 ## Progress log and facts found (Claude updates this)
 **NEXT: all 9 steps done. Open items: user rates the 20 advice cases, app screenshots for the report, native-speaker check of uz/ru, name in proposal.** Gemini key is in `.env` (never commit it).
 
+- **2026-12-10, UI redesign** (user: default look too plain): language buttons at the top (st.segmented_control; sidebar hidden on phones), green header banner, numbered steps 1 Photo / 2 Result / 3 Advice, HTML result card per band (badge icon + words + bars), tip/disclaimer boxes, advice in a white card (`key="advice"`), Nunito font via theme config, Streamlit menu/footer hidden. Checked with phone-size Edge screenshots (en/uz) and AppTest for medium/low/healthy cards.
+- **Advisor change (same day):** the LLM now writes only parts 1-3; part 4 (when to call an agronomist) is the fixed TEXT['agronomist_text'], because the lite model copied prompt instructions into that part in Uzbek. The 20 cases in results/advice_eval.csv were generated BEFORE this change (their part 4 is LLM text) - say so in the report or regenerate before rating.
 - **2026-12-10, after phone test:** camera no longer starts on page load (upload is the default; camera only when chosen via a radio, because st.tabs starts the camera even in a hidden tab). Bacterial Blight label now also says 'angular leaf spot' (en) / 'угловатая пятнистость' (ru) - same disease (Xanthomonas citri pv. malvacearum, gommoz).
 - **2026-12-10, deployed** by the user on Streamlit Community Cloud: https://cottoncare.streamlit.app/ (health check OK). Link added to README and About page.
 

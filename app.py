@@ -6,6 +6,7 @@ source-based advice in English, Uzbek or Russian.
 
 Run from the project folder:  streamlit run app.py
 """
+import html
 import os
 import sys
 from datetime import datetime
@@ -27,9 +28,12 @@ LANGUAGES = {"English": "en", "O'zbekcha": "uz", "Русский": "ru"}
 UI = {
     "en": {
         "page_diagnose": "Check a leaf", "page_about": "About",
+        "tagline": "Photo of a cotton leaf → problem + what to do",
+        "step_photo": "Add a photo", "step_result": "Result", "step_advice": "Advice",
+        "or": "or", "sure": "Sure", "not_sure": "Not sure", "retake_badge": "Retake photo",
         "subtitle": "Photograph one cotton leaf to find out which disease or problem it "
                     "most likely has, and what to do about it.",
-        "tip": "📸 **Photo tip:** a close-up of **one leaf on the plant**, in daylight, with "
+        "tip": "**Photo tip:** a close-up of **one leaf on the plant**, in daylight, with "
                "the leaf filling most of the picture. The model was trained on such photos "
                "and is much less reliable on picked leaves or whole plants.",
         "camera": "Take a photo", "upload": "Upload a photo",
@@ -48,16 +52,20 @@ UI = {
         "by_table": "Shown directly from the knowledge base.",
         "sources": "Sources used (knowledge-base rows)",
         "technical": "Technical note",
-        "disclaimer": "⚠️ This is a **first check, not a replacement for an agronomist**. "
+        "disclaimer": "This is a **first check, not a replacement for an agronomist**. "
                       "Always read the product label and follow local rules before using "
                       "any chemical.",
         "privacy": "Your photo is not saved unless you tick the box above.",
     },
     "uz": {
         "page_diagnose": "Bargni tekshirish", "page_about": "Ilova haqida",
+        "tagline": "Paxta bargi surati → muammo + nima qilish kerak",
+        "step_photo": "Surat qo'shing", "step_result": "Natija", "step_advice": "Maslahat",
+        "or": "yoki", "sure": "Ishonchli", "not_sure": "Aniq emas",
+        "retake_badge": "Qayta suratga oling",
         "subtitle": "Bitta paxta bargini suratga oling: ilova uning qaysi kasallik yoki "
                     "muammoga ega ekanini va nima qilish kerakligini aytadi.",
-        "tip": "📸 **Surat bo'yicha maslahat:** **o'simlikdagi bitta bargni** kunduzgi "
+        "tip": "**Surat bo'yicha maslahat:** **o'simlikdagi bitta bargni** kunduzgi "
                "yorug'likda yaqindan, barg rasmning katta qismini egallaydigan qilib "
                "suratga oling. Uzilgan barglar yoki butun o'simlik suratlarida model "
                "ancha kam ishonchli.",
@@ -78,16 +86,20 @@ UI = {
         "by_table": "To'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilgan.",
         "sources": "Foydalanilgan manbalar (bilimlar bazasi qatorlari)",
         "technical": "Texnik izoh",
-        "disclaimer": "⚠️ Bu **dastlabki tekshiruv, agronom o'rnini bosmaydi**. Har qanday "
+        "disclaimer": "Bu **dastlabki tekshiruv, agronom o'rnini bosmaydi**. Har qanday "
                       "kimyoviy vositadan foydalanishdan oldin yorlig'ini o'qing va mahalliy "
                       "qoidalarga amal qiling.",
         "privacy": "Yuqoridagi belgini qo'ymasangiz, suratingiz saqlanmaydi.",
     },
     "ru": {
         "page_diagnose": "Проверить лист", "page_about": "О приложении",
+        "tagline": "Фото листа хлопчатника → проблема + что делать",
+        "step_photo": "Добавьте фото", "step_result": "Результат", "step_advice": "Совет",
+        "or": "или", "sure": "Уверенно", "not_sure": "Нет уверенности",
+        "retake_badge": "Переснимите фото",
         "subtitle": "Сфотографируйте один лист хлопчатника, чтобы узнать, какая болезнь "
                     "или проблема у него наиболее вероятна и что делать.",
-        "tip": "📸 **Совет по фото:** снимайте крупным планом **один лист на растении**, при "
+        "tip": "**Совет по фото:** снимайте крупным планом **один лист на растении**, при "
                "дневном свете, чтобы лист занимал большую часть кадра. На сорванных листьях "
                "или снимках целого растения модель работает гораздо хуже.",
         "camera": "Сделать фото", "upload": "Загрузить фото",
@@ -106,14 +118,96 @@ UI = {
         "by_table": "Показано напрямую из базы знаний.",
         "sources": "Использованные источники (строки базы знаний)",
         "technical": "Техническое примечание",
-        "disclaimer": "⚠️ Это **предварительная проверка, она не заменяет агронома**. Перед "
+        "disclaimer": "Это **предварительная проверка, она не заменяет агронома**. Перед "
                       "применением любого химического препарата прочитайте этикетку и "
                       "соблюдайте местные правила.",
         "privacy": "Ваше фото не сохраняется, если вы не поставите отметку выше.",
     },
 }
 
-BAND_STYLE = {"high": "success", "medium": "warning", "low": "error"}
+# Look of each confidence band: icon + label + colour (never colour alone)
+BAND_LOOK = {"high": ("✅", "sure"), "medium": ("⚠️", "not_sure"), "low": ("📷", "retake_badge")}
+
+CSS = """
+<style>
+#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none; }
+[data-testid="stHeader"] { background: transparent; }
+.block-container { padding-top: 1.2rem; max-width: 760px; }
+
+.cc-hero { display: flex; align-items: center; gap: 14px; padding: 18px 20px;
+  border-radius: 18px; color: #fff; margin-bottom: 6px;
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #66a35a 100%);
+  box-shadow: 0 6px 18px rgba(27, 94, 32, .18); }
+.cc-logo { font-size: 2.3rem; background: rgba(255,255,255,.16); border-radius: 14px;
+  width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; }
+.cc-title { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+.cc-tag { font-size: .95rem; opacity: .92; margin-top: 2px; }
+
+.cc-step { display: flex; align-items: center; gap: 10px; margin: 18px 0 8px;
+  font-weight: 800; font-size: 1.1rem; color: #1f2a1f; }
+.cc-step span { background: #2e7d32; color: #fff; width: 28px; height: 28px;
+  border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: .95rem; }
+
+.cc-note { border-radius: 14px; padding: 12px 14px; font-size: .93rem; line-height: 1.45;
+  display: flex; gap: 10px; margin: 6px 0; }
+.cc-note .ic { font-size: 1.3rem; line-height: 1.2; }
+.cc-tip { background: #eaf3e6; color: #1f3d1f; }
+.cc-warn { background: #fff6e5; color: #5c3d00; }
+
+.cc-card { border-radius: 16px; padding: 16px 18px; background: #fff;
+  border: 1px solid #e3e8df; border-left: 7px solid var(--c);
+  box-shadow: 0 3px 12px rgba(0,0,0,.05); }
+.cc-badge { display: inline-block; font-weight: 700; font-size: .85rem; color: var(--c);
+  background: var(--bg); border-radius: 999px; padding: 3px 11px; }
+.cc-name { font-size: 1.45rem; font-weight: 800; color: #1f2a1f; margin: 8px 0 4px;
+  line-height: 1.2; }
+.cc-row { display: flex; justify-content: space-between; font-size: .9rem; color: #4a564a;
+  margin-top: 8px; }
+.cc-bar { height: 9px; background: #edf0ea; border-radius: 99px; overflow: hidden;
+  margin-top: 4px; }
+.cc-bar div { height: 100%; background: var(--c); border-radius: 99px; }
+.cc-high { --c: #2e7d32; --bg: #e8f5e9; }
+.cc-medium { --c: #b26a00; --bg: #fff3dc; }
+.cc-low { --c: #c62828; --bg: #fdecea; }
+
+[data-testid="stFileUploaderDropzone"] { border: 2px dashed #8bbf7f; border-radius: 14px;
+  background: #f6faf3; }
+[data-testid="stImage"] img { border-radius: 14px; max-height: 280px; object-fit: cover; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 16px; }
+.st-key-advice { background: #fff; border-radius: 16px; }
+[data-testid="stMarkdownContainer"] h3 { font-size: 1.12rem; font-weight: 800;
+  color: #1b5e20; padding: .9rem 0 .2rem; }
+[data-testid="stExpander"] details { border-radius: 12px; }
+</style>
+"""
+
+
+def inject_css():
+    st.html(CSS)
+
+
+def hero(t):
+    st.html(f"""<div class="cc-hero"><div class="cc-logo">🌱</div><div>
+      <div class="cc-title">CottonCare</div>
+      <div class="cc-tag">{html.escape(t["tagline"])}</div></div></div>""")
+
+
+def step(number, label):
+    st.html(f'<div class="cc-step"><span>{number}</span>{html.escape(label)}</div>')
+
+
+def note(kind, icon, markdown_text):
+    """Small coloured box (tip / warning); **bold** in the text becomes <b>."""
+    text = html.escape(markdown_text)
+    parts = text.split("**")
+    text = "".join(f"<b>{x}</b>" if i % 2 else x for i, x in enumerate(parts))
+    st.html(f'<div class="cc-note cc-{kind}"><div class="ic">{icon}</div><div>{text}</div></div>')
+
+
+def bar_row(label, p):
+    return (f'<div class="cc-row"><span>{html.escape(label)}</span><b>{p:.0%}</b></div>'
+            f'<div class="cc-bar"><div style="width:{p * 100:.1f}%"></div></div>')
 
 
 # ---------- Cached resources ----------
@@ -162,37 +256,39 @@ def save_photo(photo_file, top):
 
 
 def result_card(top, band, lang, t):
-    """Class, confidence and runner-up, coloured by the confidence band."""
-    best, p_best = top[0]
-    second, p_second = top[1]
-    box = getattr(st, BAND_STYLE[band])
-    if band == "low":
-        box(f"**{t['low']}**")
+    """Card: badge (icon + words), disease name, confidence bars; colour = band."""
+    (best, p_best), (second, p_second) = top[0], top[1]
+    icon, badge_key = BAND_LOOK[band]
+    if band == "high":
+        name = class_label(best, lang)
+        rows = bar_row(t["confidence"], p_best) + bar_row(
+            f'{t["runner_up"]}: {class_label(second, lang)}', p_second)
     elif band == "medium":
-        box(f"**{t['medium']}**\n\n"
-            f"{class_label(best, lang)} ({p_best:.0%}) / {class_label(second, lang)} "
-            f"({p_second:.0%})")
+        name = f'{class_label(best, lang)} {t["or"]} {class_label(second, lang)}'
+        rows = bar_row(class_label(best, lang), p_best) + bar_row(class_label(second, lang),
+                                                                  p_second)
     else:
-        box(f"### {class_label(best, lang)}\n{t['high']}")
-        col1, col2 = st.columns(2)
-        col1.metric(t["confidence"], f"{p_best:.0%}")
-        col2.metric(t["runner_up"], class_label(second, lang), f"{p_second:.0%}",
-                    delta_color="off")
+        name = t["low"]
+        rows = bar_row(f'{t["confidence"]}: {class_label(best, lang)}', p_best)
+    st.html(f"""<div class="cc-card cc-{band}">
+      <span class="cc-badge">{icon} {html.escape(t[badge_key])}</span>
+      <div class="cc-name">{html.escape(name)}</div>{rows}</div>""")
     with st.expander(t["top3"]):
-        for name, p in top:
-            st.progress(p, text=f"{class_label(name, lang)}: {p:.1%}")
+        for cls, p in top:
+            st.progress(p, text=f"{class_label(cls, lang)}: {p:.1%}")
 
 
 def advice_section(top, band, lang, t):
     """Advice text, how it was made, and the source rows."""
-    st.subheader(t["advice"])
+    step(3, t["step_advice"])
     with st.spinner(t["thinking"]):
         advice = cached_advice(tuple(top), band, lang)
-    st.markdown(advice.markdown)
-    if advice.method == "llm":
-        st.caption(t["by_ai"].format(model=advice.model))
-    elif advice.method == "fallback":
-        st.caption(t["by_table"])
+    with st.container(border=True, key="advice"):
+        st.markdown(advice.markdown)
+        if advice.method == "llm":
+            st.caption("🤖 " + t["by_ai"].format(model=advice.model))
+        elif advice.method == "fallback":
+            st.caption("📚 " + t["by_table"])
     if not advice.sources.empty:
         with st.expander(t["sources"]):
             st.dataframe(advice.sources[["row_id", "disease", "feature", "text"]],
@@ -204,11 +300,11 @@ def advice_section(top, band, lang, t):
 
 
 def diagnose_page(lang, t):
-    st.write(t["subtitle"])
-    st.info(t["tip"])
+    step(1, t["step_photo"])
+    note("tip", "📸", t["tip"])
     photo_file = photo_input(t)
     allow_save = st.checkbox(t["save"])
-    st.caption(t["privacy"])
+    st.caption("🔒 " + t["privacy"])
     if photo_file is None:
         return
 
@@ -216,16 +312,15 @@ def diagnose_page(lang, t):
     model, info = get_model()
     top, band = classify(image, model, info)
 
-    col_photo, col_result = st.columns([1, 1])
+    step(2, t["step_result"])
+    col_photo, col_result = st.columns([2, 3], vertical_alignment="center")
     with col_photo:
-        st.caption(t["your_photo"])
         st.image(image, width="stretch")
     with col_result:
-        st.caption(t["result"])
         result_card(top, band, lang, t)
 
     advice_section(top, band, lang, t)
-    st.warning(t["disclaimer"])
+    note("warn", "⚠️", t["disclaimer"])
 
     if allow_save:
         save_photo(photo_file, top)
@@ -295,20 +390,23 @@ Live app: [https://cottoncare.streamlit.app/](https://cottoncare.streamlit.app/)
 
 
 def main():
-    st.set_page_config(page_title="CottonCare", page_icon="🌱", layout="centered")
+    st.set_page_config(page_title="CottonCare", page_icon="🌱", layout="centered",
+                       initial_sidebar_state="collapsed")
     use_streamlit_secret()
+    inject_css()
 
-    with st.sidebar:
-        lang = LANGUAGES[st.radio("Language / Til / Язык", list(LANGUAGES))]
-        t = UI[lang]
-        page = st.radio("Menu", [t["page_diagnose"], t["page_about"]],
-                        label_visibility="collapsed")
+    choice = st.segmented_control("Language / Til / Язык", list(LANGUAGES),
+                                  default="English", key="language",
+                                  label_visibility="collapsed")
+    lang = LANGUAGES[choice or "English"]
+    t = UI[lang]
+    hero(t)
 
-    st.title("🌱 CottonCare")
-    if page == t["page_about"]:
-        about_page()
-    else:
+    check_tab, about_tab = st.tabs([f'🔍 {t["page_diagnose"]}', f'ℹ️ {t["page_about"]}'])
+    with check_tab:
         diagnose_page(lang, t)
+    with about_tab:
+        about_page()
 
 
 main()

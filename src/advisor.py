@@ -253,21 +253,22 @@ def system_prompt(language):
 
 
 def llm_advice(class_name, rows, language):
-    """Four-part advice for one class from its rows."""
+    """Four-part advice for one class: the LLM writes parts 1-3 from the rows; part 4
+    (when to call an agronomist) is always the same, so it is fixed, reviewed text."""
     t = TEXT[language]
-    headings = [t["what_it_is"], t["do_now"], t["prevent"], t["agronomist"]]
+    headings = [t["what_it_is"], t["do_now"], t["prevent"]]
     prompt = (
         f"The photo shows a cotton leaf with: {class_name} "
         f"({class_label(class_name, language)}).\n\n"
-        "Write advice with exactly these four Markdown headings (### ...), in this order:\n"
+        "Write advice with exactly these three Markdown headings (### ...), in this order:\n"
         + "\n".join(f"### {h}" for h in headings) + "\n\n"
         f"Under '{headings[1]}', give the most practical steps first (non-chemical before "
         "chemical) and at most 3 products with their doses copied exactly from the CONTEXT. "
-        f"Under '{headings[3]}', give general advice only (spreading, no improvement, "
-        "unsure, before using chemicals) - no products.\n\n"
+        "Do not add any other heading or closing remarks.\n\n"
         f"CONTEXT:\n{context_text(rows)}"
     )
     answer, model = call_llm(system_prompt(language), prompt)
+    answer += f"\n\n### {t['agronomist']}\n{t['agronomist_text']}"
     return answer, model
 
 

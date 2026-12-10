@@ -1,6 +1,12 @@
 [theme]
 base = "light"
 primaryColor = "#2e7d32"
+backgroundColor = "#f7f8f3"
+secondaryBackgroundColor = "#eaf3e6"
+textColor = "#1f2a1f"
+font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+headingFont = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+baseRadius = "medium"
 
 [server]
 maxUploadSize = 20   # MB; phone photos are usually 2-8 MB
