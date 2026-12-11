@@ -15,6 +15,7 @@ What this module does:
 
 Run from the project folder:  python src/knowledge_base.py   (builds + tests it)
 """
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -40,6 +41,14 @@ FEATURE_FIXES = {
     "Fungisides": "Fungicides",
     "Preventive_measeures": "Preventive_measures",
     "Biological": "Biological_measures",
+}
+
+# Spelling mistakes in the raw descriptions (they made the LLM mistranslate, e.g.
+# 'vounteer cotton' became 'growing cotton' in Uzbek; found in the Step 8 rating)
+TEXT_FIXES = {
+    r"\bvounteer\b": "volunteer",
+    r"\bdebries\b": "debris",
+    r"\bpowde\b": "powder",
 }
 
 # Which advice part each feature belongs to
@@ -73,7 +82,10 @@ CLASS_TO_DISEASE = {
 def clean_text(text):
     """Tidy one Description: one item per line, no empty lines or extra spaces."""
     lines = [" ".join(line.split()) for line in str(text).splitlines()]
-    return "\n".join(line for line in lines if line)
+    text = "\n".join(line for line in lines if line)
+    for wrong, right in TEXT_FIXES.items():
+        text = re.sub(wrong, right, text)
+    return text
 
 
 def build_knowledge_base():

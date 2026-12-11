@@ -138,10 +138,22 @@ def class_label(class_name, language):
     return CLASS_NAMES.get(class_name, {}).get(language, class_name)
 
 
+# Role of each row, shown to the LLM, so it only recommends products from treatment rows
+ROW_ROLE = {"what_it_is": "description", "do_now": "TREATMENT", "prevent": "prevention"}
+# Rows that list things that CAUSE the problem (KB017: herbicides that injure cotton).
+# Without this label the LLM still offered them as remedies (re-check on 2026-12-11).
+CAUSE_FEATURES = {"Herbicides_that_can_injure_cotton"}
+
+
 def context_text(rows):
-    """Retrieved rows as numbered context for the LLM."""
-    return "\n\n".join(f"[{r.row_id}] {r.disease} - {r.feature}:\n{r.text}"
-                       for r in rows.itertuples())
+    """Retrieved rows as numbered context for the LLM, each with its role."""
+    blocks = []
+    for r in rows.itertuples():
+        role = ROW_ROLE.get(getattr(r, "part", ""), "description")
+        if r.feature in CAUSE_FEATURES:
+            role = "CAUSE of the problem - NEVER recommend these products"
+        blocks.append(f"[{r.row_id}] {r.disease} - {r.feature} ({role}):\n{r.text}")
+    return "\n\n".join(blocks)
 
 
 def numbers_in(text):
@@ -236,6 +248,63 @@ def call_llm(system, prompt):
     raise RuntimeError("; ".join(errors))
 
 
+# Fixed translations of farming terms the LLM got wrong in the Step 8 advice rating
+# (e.g. Uzbek 'early sowing' -> 'morning sowing', 'jassid' -> 'shira' = aphid).
+# Uzbek/Russian wording should still be checked by a native speaker / agronomist.
+GLOSSARY = {
+    "uz": {
+        "cotton plant": "g'o'za",
+        "volunteer cotton plants (self-sown, to be removed)":
+            "o'z-o'zidan unib chiqqan g'o'za nihollari",
+        "early sowing (sowing early in the season)": "erta ekish",
+        "close spacing (plants close together)": "zich ekish",
+        "jassid / leafhopper (NOT aphid, NOT 'shira')": "jassid",
+        "aphid": "shira",
+        "whitefly": "oqqanot",
+        "sucking pests": "so'ruvchi zararkunandalar",
+        "host weeds": "begona o'tlar",
+        "plant debris": "o'simlik qoldiqlari",
+        "crop rotation": "almashlab ekish",
+        "resistant varieties": "chidamli navlar",
+        "seed treatment": "urug'ni dorilash",
+        "foliar application / spray": "bargga purkash",
+        "dose": "me'yor",
+        "boll": "ko'sak",
+        "square (flower bud)": "shona",
+        "nymph": "lichinka",
+        "vector (carries the virus)": "virus tashuvchi",
+    },
+    "ru": {
+        "volunteer cotton plants (self-sown, to be removed)":
+            "падалица хлопчатника",
+        "early sowing": "ранний посев",
+        "close spacing": "загущённый посев",
+        "jassid / leafhopper (NOT aphid, NOT 'тля')": "цикадка",
+        "aphid": "тля",
+        "whitefly": "белокрылка",
+        "sucking pests": "сосущие вредители",
+        "seed treatment": "протравливание семян",
+        "foliar application / spray": "внекорневая подкормка",
+        "boll": "коробочка",
+        "square (flower bud)": "бутон",
+        "nymph": "личинка",
+    },
+}
+
+
+def glossary_text(language):
+    """Glossary lines for the system prompt (empty for English)."""
+    terms = GLOSSARY.get(language)
+    if not terms:
+        return ""
+    lines = "\n".join(f"- {en} = {local}" for en, local in terms.items())
+    return ("\nTranslate these farming terms exactly like this:\n" + lines + "\n"
+            "Do not guess the meaning of a word you are unsure about: keep the English word "
+            "in brackets after your translation. "
+            + ("Join Uzbek suffixes to the word (navlarni, not 'navlar ni'). "
+               if language == "uz" else ""))
+
+
 def system_prompt(language):
     """Rules for the LLM: only use the context, never add products or doses."""
     return (
@@ -248,7 +317,10 @@ def system_prompt(language):
         + (" using the Latin alphabet" if language == "uz" else "") + ". "
         "Keep product names exactly as written in the CONTEXT. "
         "Use simple words a farmer understands, short bullet points, at most about 200 words. "
-        "After each fact, add the id of the context row it comes from, like [KB012]."
+        "After each fact, add the id of the context row it comes from, like [KB012]. "
+        "Speak directly to the farmer: never write the words 'CONTEXT', 'context' or "
+        "'row' in the answer."
+        + glossary_text(language)
     )
 
 
@@ -263,7 +335,9 @@ def llm_advice(class_name, rows, language):
         "Write advice with exactly these three Markdown headings (### ...), in this order:\n"
         + "\n".join(f"### {h}" for h in headings) + "\n\n"
         f"Under '{headings[1]}', give the most practical steps first (non-chemical before "
-        "chemical) and at most 3 products with their doses copied exactly from the CONTEXT. "
+        "chemical) and at most 3 products with their doses copied exactly from TREATMENT "
+        "rows. Products from any other row must never be recommended; if no TREATMENT row "
+        "names a product, list no products. "
         "Do not add any other heading or closing remarks.\n\n"
         f"CONTEXT:\n{context_text(rows)}"
     )
