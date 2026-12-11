@@ -1,4 +1,4 @@
-﻿case_id,image,true_class,predicted,confidence,runner_up,band,language,kb_rows,llm_model,seconds,llm_ok,passed_safety_check,unsupported_numbers,cites_rows,cites_only_retrieved_rows,has_4_headings,words,app_would_show,llm_answer,table_version,error,llm_correctness,llm_clarity,table_clarity,rater_comment,agronomist_agrees,agronomist_comment
+﻿case_id,image,true_class,predicted,confidence,runner_up,band,language,kb_rows,llm_model,seconds,llm_ok,passed_safety_check,unsupported_numbers,cites_rows,cites_only_retrieved_rows,has_4_headings,words,app_would_show,llm_answer,table_version,error,llm_correctness,llm_clarity,table_clarity,rater_comment,agronomist_agrees,agronomist_comment,claude_llm_correctness,claude_llm_clarity,claude_table_clarity,claude_note
 A01,data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00232.jpg,Bacterial Blight,Bacterial Blight,1.0,Leaf Redding,high,en,KB007 KB008 KB009 KB010 KB011 KB012 KB013,gemini-3.5-flash-lite,7.0,True,True,,5,True,True,240,llm,"### What it is
 * Water-soaked lesions on leaves turn brown with an angular shape [KB007].
 * Spots are restricted by veins, appear on both sides, and may have a yellow halo [KB007].
@@ -89,7 +89,7 @@ Call an agronomist if the problem spreads to many plants, if it does not improve
 
 Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
-_Advice shown directly from the knowledge base (no AI text)._",,,,,,,
+_Advice shown directly from the knowledge base (no AI text)._",,,,,,,,5,4,3,Faithful to KB007-KB013. Long prevention list with technical seed treatments; source typo 'bleaching powde' copied.
 A02,data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00108.jpg,Bacterial Blight,Bacterial Blight,0.999,Leaf Redding,high,uz,KB007 KB008 KB009 KB010 KB011 KB012 KB013,gemini-3.5-flash-lite,6.2,True,True,,5,True,True,215,llm,"### Bu nima
 * Barglarda suv tekkandek dog'lar paydo bo'ladi, keyin ular qo'ng'ir tusga kirib, burchakli shakl oladi [KB007].
 * Dog'lar tomirlar va mayda tomirlar bilan chegaralanib, bargning ikki tomonida ham ko'rinadi [KB007].
@@ -180,7 +180,7 @@ Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, ta
 
 Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
-_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,
+_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,,3,3,2,Mistranslation: 'volunteer cotton plants' became 'O'suvchi g'o'za o'simliklari' (growing cotton plants) - farmer could pull out healthy cotton. Dose lines left in English.
 A03,data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00175.jpg,Bacterial Blight,Bacterial Blight,0.99,Leaf Hopper Jassids,high,ru,KB007 KB008 KB009 KB010 KB011 KB012 KB013,gemini-3.5-flash-lite,8.9,True,True,,5,True,True,220,llm,"### Что это
 - На листьях появляются мокнущие пятна, которые позже становятся коричневыми и приобретают угловатую форму [KB007].
 - Пятна ограничены жилками, появляются с обеих сторон, окружены желтым ореолом, могут стать красными и переходить на жилки [KB007].
@@ -272,7 +272,7 @@ A03,data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00175.jpg,Bacterial
 
 Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
-_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,
+_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,,4,4,2,Faithful; seed soak line dropped the concentration (1000 ppm) from KB013. Product names in Latin script.
 A04,data/raw/sarcld2024/Original Dataset/Curl Virus/CV00004.jpg,Curl Virus,Curl Virus,0.996,Leaf Redding,high,en,KB026 KB027 KB028 KB029 KB030 KB031 KB032,gemini-3.5-flash-lite,3.1,True,True,,7,True,True,283,llm,"### What it is
 * Thickening of veins, leaf curling upwards and downwards, and a cup-shaped outgrowth on the underside of leaves [KB026].
 * Leaves become shiny with honeydew or darkened by sooty mould, and plants give a bushy appearance with reduced plant vigour [KB026].
@@ -394,7 +394,7 @@ Call an agronomist if the problem spreads to many plants, if it does not improve
 
 Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
-_Advice shown directly from the knowledge base (no AI text)._",,,,,,,
+_Advice shown directly from the knowledge base (no AI text)._",,,,,,,,5,4,3,"Faithful, combines KB028 + KB032 trap numbers correctly. Glitch: empty duplicate heading 'What it is'."
 A05,data/raw/sarcld2024/Original Dataset/Curl Virus/CV00040.jpg,Curl Virus,Curl Virus,0.998,Leaf Redding,high,uz,KB026 KB027 KB028 KB029 KB030 KB031 KB032,gemini-3.5-flash-lite,4.7,True,True,,6,True,True,164,llm,"### Bu nima
 * Barglar yuqoriga va pastga burraladi, tomirlar yo‘g‘onlashadi va barg ostida o‘simtalar hosil bo‘ladi [KB026].
 * Barglar sariq rangga kiradi, o‘simlik pakana ko‘rinish oladi va kuchini yo‘qotadi [KB026].
@@ -510,7 +510,7 @@ Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, ta
 
 Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
-_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,
+_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,,4,3,2,"'bushy appearance' translated as 'pakana' (dwarf); unusual word for whitefly ('oqsilchalar', usually 'oqqanot'); awkward repetition. Dose lines in English."
 A06,data/raw/sarcld2024/Original Dataset/Curl Virus/CV00278.jpg,Curl Virus,Curl Virus,0.943,Bacterial Blight,high,ru,KB026 KB027 KB028 KB029 KB030 KB031 KB032,gemini-3.5-flash-lite,11.1,True,True,,5,True,True,207,llm,"### Что это
 * Утолщение жилок и пожелтение мелких жилок на нижней стороне листьев [KB026].
 * Скручивание листьев вверх и вниз, листья становятся кожистыми [KB026].
@@ -632,7 +632,7 @@ A06,data/raw/sarcld2024/Original Dataset/Curl Virus/CV00278.jpg,Curl Virus,Curl 
 
 Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
-_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,
+_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,,5,4,2,Faithful and well translated; doses translated into Russian units. Product names in Latin script.
 A07,data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00150.jpg,Herbicide Growth Damage,Herbicide Growth Damage,1.0,Bacterial Blight,high,en,KB014 KB015 KB016 KB017 KB018,gemini-3.5-flash-lite,2.3,True,True,,4,True,True,232,llm,"### What it is
 * Young leaves fold, bend, or twist, and leaf veins look parallel [KB014].
 * Leaves turn yellow to white and brown, or lime/light green with red veins [KB014].
@@ -708,7 +708,7 @@ Call an agronomist if the problem spreads to many plants, if it does not improve
 
 Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
-_Advice shown directly from the knowledge base (no AI text)._",,,,,,,
+_Advice shown directly from the knowledge base (no AI text)._",,,,,,,,2,4,3,"WRONG ADVICE: KB017 lists herbicides that can INJURE cotton (Fomesafen, Diuron, Fluridone); shown under 'What to do now' as if they were remedies, warnings removed. Cause: knowledge_base.py put the 'Herbicides' feature in do_now."
 A08,data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00068.jpg,Herbicide Growth Damage,Herbicide Growth Damage,1.0,Bacterial Blight,high,uz,KB014 KB015 KB016 KB017 KB018,gemini-3.5-flash-lite,4.3,True,True,,4,True,True,253,llm,"### Bu nima
 - Yosh va o'sayotgan barglarda buklanish, qayrilish yoki burishish yuzaga keladi [KB014].
 - Barglar deformatsiyaga uchraydi, tomirlar to'rsimon emas, balki parallel ko'rinadi [KB014].
@@ -786,7 +786,7 @@ Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, ta
 
 Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
-_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,
+_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,,3,3,2,"Same KB017 problem as A07 (herbicides listed as actions), but keeps the warnings, which makes it confusing rather than harmful."
 A09,data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00037.jpg,Herbicide Growth Damage,Herbicide Growth Damage,0.87,Curl Virus,high,ru,KB014 KB015 KB016 KB017 KB018,gemini-3.5-flash-lite,7.7,True,True,,5,True,True,173,llm,"### Что это
 - У молодых листьев скручиваются и деформируются пластинки, жилки идут параллельно, а не сеткой [KB014].
 - Цвет листьев меняется от желтого до белого и коричневого, появляются вздутия («ведьмины руки») [KB014].
@@ -860,7 +860,7 @@ A09,data/raw/sarcld2024/Original Dataset/Herbicide Growth Damage/HGD00037.jpg,He
 
 Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
-_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,
+_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,,2,4,2,Same KB017 problem as A07: herbicides listed as remedies without warnings.
 A10,data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00092.jpg,Leaf Hopper Jassids,Leaf Hopper Jassids,1.0,Leaf Redding,high,en,KB019 KB020 KB021 KB022 KB023 KB024 KB025,gemini-3.5-flash-lite,19.5,True,True,,4,True,True,249,llm,"### What it is
 - Green, 3-4 mm large leafhoppers and nymphs suck sap from the under surface of leaves [KB019].
 - Tender leaves become yellowish with margins curling downwards; severe cases lead to reddening or bronze coloring, dry crumbled leaves, stunted plant growth, and reduced yield [KB019].
@@ -984,7 +984,7 @@ Call an agronomist if the problem spreads to many plants, if it does not improve
 
 Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
-_Advice shown directly from the knowledge base (no AI text)._",,,,,,,
+_Advice shown directly from the knowledge base (no AI text)._",,,,,,,,5,5,3,Faithful and clear; non-chemical steps first.
 A11,data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00202.jpg,Leaf Hopper Jassids,Leaf Hopper Jassids,0.861,Herbicide Growth Damage,high,uz,KB019 KB020 KB021 KB022 KB023 KB024 KB025,gemini-3.5-flash-lite,19.6,True,True,,4,True,True,174,llm,"### Bu nima
 - Barglar sarg‘ayib, chetlari pastga qarab buraladi [KB019].
 - Og‘ir zaralanganda barglar qizarib yoki bronza rangga kiradi, quruydi [KB019].
@@ -1106,7 +1106,7 @@ Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, ta
 
 Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
-_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,
+_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,,3,3,2,Mistranslations: 'early sowing' became 'Ertalab ekish' (sowing in the morning); garbled word 'qandani' (should be g'o'zani). Dose lines in English.
 A12,data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00087.jpg,Leaf Hopper Jassids,Leaf Hopper Jassids,0.997,Leaf Redding,high,ru,KB019 KB020 KB021 KB022 KB023 KB024 KB025,gemini-3.5-flash-lite,6.1,True,True,,4,True,True,201,llm,"### Что это
 * Зеленые цикадки размером 3-4 мм и их личинки высасывают сок с нижней стороны листьев [KB019].
 * Нежные листья желтеют, их края закручиваются вниз, становятся бронзовыми или кирпично-красными [KB019].
@@ -1230,7 +1230,7 @@ A12,data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00087.jpg,Leaf H
 
 Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
-_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,
+_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,,4,4,2,Faithful; boll/square shedding stated without 'rarely' (KB019 says it is rare).
 A13,data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00202.jpg,Leaf Redding,Leaf Redding,1.0,Leaf Hopper Jassids,high,en,KB056 KB057 KB058 KB059 KB060,gemini-3.5-flash-lite,8.6,True,True,,4,True,True,189,llm,"### What it is
 * Leaves turn red at the edges, slowly become reddish, dry up, and start to drop [KB056].
 
@@ -1294,7 +1294,7 @@ Call an agronomist if the problem spreads to many plants, if it does not improve
 
 Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
-_Advice shown directly from the knowledge base (no AI text)._",,,,,,,
+_Advice shown directly from the knowledge base (no AI text)._",,,,,,,,5,4,3,Faithful; reasonably fixes the source's 'Before soil testing' to 'according to the soil test'. Raw dose strings ('urea @2% (dosage:Foliar application)').
 A14,data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00005.jpg,Leaf Redding,Leaf Redding,1.0,Leaf Hopper Jassids,high,uz,KB056 KB057 KB058 KB059 KB060,gemini-3.5-flash-lite,10.3,True,True,,5,True,True,192,llm,"### Bu nima
 - Barglarning chetlari qizarib, asta-sekin qizg'ish tus oladi, quriydi va to'kila boshlaydi [KB056].
 - Sabablari: magniy yetishmasligi, tuproq va barglarda azot miqdorining kamligi, kunduzi yuqori va kechasi past harorat, suv yetishmasligi hamda suv bosishi [KB057].
@@ -1359,7 +1359,7 @@ Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, ta
 
 Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
-_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,
+_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,,4,3,2,Mistranslation: 'sucking pests especially jassid' became 'shira' (aphids). Dose lines in English.
 A15,data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00151.jpg,Leaf Redding,Leaf Redding,0.995,Leaf Hopper Jassids,high,ru,KB056 KB057 KB058 KB059 KB060,gemini-3.5-flash-lite,5.2,True,True,,5,True,True,189,llm,"### Что это
 * Край листьев начинает краснеть, постепенно становится красноватым, высыхает и начинает опадать [KB056].
 * Причины: нехватка магния и азота в почве, жара днем при холодных ночах, а также нехватка воды или застой влаги [KB057].
@@ -1425,7 +1425,7 @@ A15,data/raw/sarcld2024/Original Dataset/Leaf Redding/LR00151.jpg,Leaf Redding,L
 
 Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
-_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,
+_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,,4,4,2,Adds 'Разрешенные средства' (approved products) - not stated in KB059. Otherwise faithful.
 A16,data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00026.jpg,Leaf Variegation,Leaf Variegation,0.993,Healthy Leaf,high,en,KB061 KB062 KB063 KB064 KB065 KB066,gemini-3.5-flash-lite,2.9,True,True,,6,True,True,293,llm,"### What it is
 - Uneven white to yellow discoloration of leaf and sometimes stem portions [KB061].
 - Veins can discolor while leaf tissue stays dark green, and lack of chlorophyll causes stunted growth [KB061].
@@ -1516,7 +1516,7 @@ Call an agronomist if the problem spreads to many plants, if it does not improve
 
 Call an agronomist if the problem spreads to many plants, if it does not improve within 1–2 weeks, if you are not sure about the diagnosis, and always before using a chemical product you have not used before.
 
-_Advice shown directly from the knowledge base (no AI text)._",,,,,,,
+_Advice shown directly from the knowledge base (no AI text)._",,,,,,,,5,3,3,"Faithful to KB061-KB066, but copies items useless to a farmer (Photoshop pattern analysis, heteroplasmy research) and contradicts itself ('Not preventable agronomically')."
 A17,data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00029.jpg,Leaf Variegation,Leaf Variegation,1.0,Healthy Leaf,high,uz,KB061 KB062 KB063 KB064 KB065 KB066,gemini-3.5-flash-lite,13.1,True,True,,5,True,True,194,llm,"### Bu nima
 - Barglarda va ba'zan poyalarda notekis oqdan sariq ranggacha bo'lgan o'zgarishlar kuzatiladi [KB061].
 - Ba'zi tomirlar rangini yo'qotib, barg to'qimasi to'q yashil bo'lib qolishi mumkin [KB061].
@@ -1602,7 +1602,7 @@ Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, ta
 
 Agar muammo ko'plab o'simliklarga tarqalsa, 1–2 hafta ichida yaxshilanmasa, tashxisga ishonchingiz komil bo'lmasa, va har doim yangi kimyoviy vositani ishlatishdan oldin agronomga murojaat qiling.
 
-_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,
+_Maslahat to'g'ridan-to'g'ri bilimlar bazasidan ko'rsatilmoqda (sun'iy intellekt matnisiz). Manba matni ingliz tilida._",,,,,,,,5,4,2,Faithful and filters irrelevant items; mentions 'kontekst' (prompt wording leaks into the answer).
 A18,data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00043.jpg,Leaf Variegation,Leaf Variegation,1.0,Leaf Hopper Jassids,high,ru,KB061 KB062 KB063 KB064 KB065 KB066,gemini-3.5-flash-lite,2.6,True,True,,6,True,True,189,llm,"### Что это
 * Неравномерное изменение цвета листьев (от белого и желтого до зеленого), полосы, пятна и мозаичный рисунок [KB061].
 * Жилки могут менять цвет, а отсутствие хлорофилла ведет к замедлению роста [KB061].
@@ -1685,7 +1685,7 @@ A18,data/raw/sarcld2024/Original Dataset/Leaf Variegation/LV00043.jpg,Leaf Varie
 
 Обратитесь к агроному, если проблема распространяется на многие растения, если улучшения нет в течение 1–2 недель, если вы не уверены в диагнозе, и всегда перед первым применением химического препарата.
 
-_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,
+_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,,5,4,2,Faithful; 'В контексте нет других данных' - prompt wording leaks into the answer.
 A19,data/raw/sarcld2024/Original Dataset/Leaf Hopper Jassids/LHJ00135.jpg,Leaf Hopper Jassids,Leaf Redding,0.628,Leaf Hopper Jassids,medium,en,KB056 KB019,gemini-3.5-flash-lite,3.5,True,True,,2,True,,101,llm,"Possibly **Leaf reddening** or **Leafhoppers (jassids)**. Compare the leaf with these signs:
 
 * Leaf Redding starts with leaves turning red at the edges, which slowly become reddish, dry, and drop [KB056].
@@ -1712,7 +1712,7 @@ Take another photo or ask an agronomist.","Possibly **Leaf reddening** or **Leaf
 - infestation leaves get a bronze or brick red colour
 - Green, 3-4 mm large leafhoppers
 
-_Advice shown directly from the knowledge base (no AI text)._",,,,,,,
+_Advice shown directly from the knowledge base (no AI text)._",,,,,,,,5,4,3,Correct comparison from KB056/KB019; uses raw class names ('Leaf Redding') instead of farmer names.
 A20,data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00167.jpg,Bacterial Blight,Bacterial Blight,0.527,Leaf Hopper Jassids,medium,ru,KB007 KB019,gemini-3.5-flash-lite,8.7,True,True,,2,True,,98,llm,"Возможно, **Бактериальный ожог (гоммоз, угловатая пятнистость)** или **Цикадки (джассиды)**. Сравните лист с этими признаками:
 
 * Бактериальный ожог вызывает появление на листьях водянистых пятен, которые позже становятся коричневыми и приобретают угловатую форму [KB007].
@@ -1742,4 +1742,4 @@ A20,data/raw/sarcld2024/Original Dataset/Bacterial Blight/BBC00167.jpg,Bacterial
 - infestation leaves get a bronze or brick red colour
 - Green, 3-4 mm large leafhoppers
 
-_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,
+_Совет показан напрямую из базы знаний (без текста ИИ). Исходный текст на английском языке._",,,,,,,,4,5,2,Clear comparison; small error: says leaves secrete honeydew (KB019: the insects excrete it).

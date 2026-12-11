@@ -104,7 +104,7 @@ Plant high vigor seed into moist soil
 Apply proper PRE residual herbicides within 24 hr of planting.
 If feasible, irrigate between 30 hr after planting and prior to 24 hr before emergence
 limit irrigation events during the first two weeks after planting"
-KB017,Herbicide Growth Damage,Herbicides,do_now,"Fomesafen (very effective in water against weeds but not beneficial for cottonseed)
+KB017,Herbicide Growth Damage,Herbicides_that_can_injure_cotton,what_it_is,"Fomesafen (very effective in water against weeds but not beneficial for cottonseed)
 Diuron (used as a desiccant to prepare cotton for harvest; can cause injury if applied during heavy rain)
 Fluridone (poses minimal damage potential to cotton but may not control weeds effectively)
 Microencapsulated acetochlor (if encapsulation breaks down, it can cause significant injury to cotton)"

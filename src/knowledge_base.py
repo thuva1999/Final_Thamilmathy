@@ -33,7 +33,10 @@ MIN_SIMILARITY = 0.35   # embedding backup: below this, no match is returned
 
 # Fix the spelling of feature names in the raw table
 FEATURE_FIXES = {
-    "Hebicides": "Herbicides",
+    # KB017 lists herbicides that can INJURE cotton (causes of the damage), not treatments;
+    # found in the Step 8 advice evaluation, where the LLM showed them as remedies
+    "Hebicides": "Herbicides_that_can_injure_cotton",
+    "Herbicides": "Herbicides_that_can_injure_cotton",
     "Fungisides": "Fungicides",
     "Preventive_measeures": "Preventive_measures",
     "Biological": "Biological_measures",
@@ -49,7 +52,7 @@ FEATURE_PART = {
     "Fungicides": "do_now",
     "Insecticides": "do_now",
     "Pesticides": "do_now",
-    "Herbicides": "do_now",
+    "Herbicides_that_can_injure_cotton": "what_it_is",
     "Preventive_measures": "prevent",
 }
 

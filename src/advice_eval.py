@@ -38,6 +38,9 @@ PROBS_TEST = RESULTS / "probs_small_aug_test.csv"
 
 LANGS = ["en", "uz", "ru"]
 RATINGS = ["llm_correctness", "llm_clarity", "table_clarity"]
+# Second rater: Claude (AI) filled these separate columns; the student's own ratings
+# stay in RATINGS. The summary reports each rater and their agreement.
+RATERS = {"student": RATINGS, "claude": ["claude_" + c for c in RATINGS]}
 REVIEW = ["rater_comment", "agronomist_agrees", "agronomist_comment"]
 PAUSE_SECONDS = 5   # between requests, to stay inside the free-tier rate limit
 SEED = 42
@@ -142,7 +145,8 @@ def run_case(case):
 # ---------- Commands ----------
 
 def has_ratings(df):
-    return df[RATINGS].notna().any().any()
+    cols = [c for cols in RATERS.values() for c in cols if c in df.columns]
+    return df[cols].notna().any().any()
 
 
 def generate(force, retry):
@@ -221,24 +225,46 @@ def auto_checks(df):
 
 
 def summary():
-    """Mean ratings (AI vs. table), overall and per language, + a figure."""
+    """Mean ratings (AI vs. table) per rater, overall and per language, + agreement."""
     df = pd.read_csv(OUT_CSV, encoding="utf-8-sig")
     auto_checks(df)
-    rated = df.dropna(subset=RATINGS, how="all")
-    if rated.empty:
+    rows = []
+    for rater, cols in RATERS.items():
+        if not all(c in df.columns for c in cols):
+            continue
+        rated = df.dropna(subset=cols, how="all")
+        for name, g in [("all", rated), *rated.groupby("language")]:
+            if len(g):
+                rows.append({"rater": rater, "group": name, "rated_cases": len(g),
+                             **{base: round(g[c].mean(), 2) for base, c in zip(RATINGS, cols)}})
+    if not rows:
         sys.exit("\nNo ratings yet: fill in llm_correctness, llm_clarity and table_clarity "
                  f"(1-5) in {OUT_CSV.relative_to(ROOT)}, save it as CSV, then run again.")
-    rows = []
-    for name, g in [("all", rated), *rated.groupby("language")]:
-        rows.append({"group": name, "rated_cases": len(g),
-                     **{c: round(g[c].mean(), 2) for c in RATINGS}})
     table = pd.DataFrame(rows)
     table.to_csv(RESULTS / "advice_rating_summary.csv", index=False)
     print("\n" + table.to_string(index=False))
-    plot_ratings(table)
+    agreement(df)
+    for rater in table["rater"].unique():
+        plot_ratings(table[table["rater"] == rater], rater)
 
 
-def plot_ratings(table):
+def agreement(df):
+    """Student vs. Claude on the cases both rated: exact match and mean difference."""
+    out = []
+    for base in RATINGS:
+        both = df[[base, "claude_" + base]].dropna()
+        if len(both):
+            diff = (both[base] - both["claude_" + base]).abs()
+            out.append({"score": base, "cases": len(both), "exact_agreement": round((diff == 0).mean(), 2),
+                        "within_1_point": round((diff <= 1).mean(), 2),
+                        "mean_abs_difference": round(diff.mean(), 2)})
+    if out:
+        table = pd.DataFrame(out)
+        table.to_csv(RESULTS / "advice_rater_agreement.csv", index=False)
+        print("\nAgreement student vs. Claude:\n" + table.to_string(index=False))
+
+
+def plot_ratings(table, rater):
     """Clarity of the AI answer vs. the table rows per language (+ AI correctness)."""
     groups = table["group"].tolist()
     x = np.arange(len(groups))
@@ -255,17 +281,19 @@ def plot_ratings(table):
     ax.set_xticks(x, [g if g != "all" else "All" for g in groups])
     ax.set_ylim(0, 5.7)
     ax.set_ylabel("Mean clarity rating (1-5)", color=MUTED_COLOR)
-    ax.set_title("Advice clarity: AI answer vs. raw knowledge-base rows", loc="left",
-                 fontsize=11, color=TEXT_COLOR)
+    who = "rated by Claude (AI)" if rater == "claude" else "rated by the student"
+    ax.set_title(f"Advice clarity: AI answer vs. raw knowledge-base rows ({who})", loc="left",
+                 fontsize=10, color=TEXT_COLOR)
     ax.grid(axis="y", color=GRID_COLOR, linewidth=0.8)
     ax.set_axisbelow(True)
     for side in ["top", "right"]:
         ax.spines[side].set_visible(False)
-    ax.legend(frameon=False, loc="lower right", fontsize=9)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, fontsize=9)
     fig.tight_layout()
-    fig.savefig(RESULTS / "advice_ratings.png", dpi=150)
+    name = "advice_ratings.png" if rater == "student" else f"advice_ratings_{rater}.png"
+    fig.savefig(RESULTS / name, dpi=150)
     plt.close(fig)
-    print("Saved results/advice_rating_summary.csv and results/advice_ratings.png")
+    print(f"Saved results/{name}")
 
 
 def main():

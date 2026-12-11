@@ -42,6 +42,14 @@ Thresholds: high if top-1 ≥ 0.7538 (≥ 98% accuracy on validation); low if < 
 | ru | 7 | 7 | 7 | 7 | 7 | 6/6 | 7.7 | 189 |
 | uz | 6 | 6 | 6 | 6 | 6 | 6/6 | 8.2 | 193 |
 
+## Advice: ratings (1-5)
+| rater | group | rated_cases | llm_correctness | llm_clarity | table_clarity |
+| --- | --- | --- | --- | --- | --- |
+| claude | all | 20 | 4.1 | 3.8 | 2.35 |
+| claude | en | 7 | 4.57 | 4.0 | 3.0 |
+| claude | ru | 7 | 4.0 | 4.14 | 2.0 |
+| claude | uz | 6 | 3.67 | 3.17 | 2.0 |
+
 ## Figures
 | File | Shows |
 |---|---|
