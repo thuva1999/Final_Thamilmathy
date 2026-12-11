@@ -292,6 +292,28 @@ GLOSSARY = {
 }
 
 
+# Dose lines: only the product name stays as written; the rest is translated.
+# In the Step 8 rating, uz/ru answers copied whole lines like
+# "(dosage: 1.25kg/ha and repeat 15 days later)" in English.
+DOSE_RULE = {
+    "uz": ("In dose lines, keep ONLY the product name in its original spelling; translate "
+           "every other word into Uzbek (e.g. 'dosage' = me'yor, 'repeat N days later' = "
+           "N kundan keyin takrorlang, 'per hectare' = gektariga, 'foliar application' = "
+           "bargga purkash, 'spray' = purkang, 'on infected area' = zararlangan joyga, 'in irrigation water' = sug'orish suviga "
+           "qo'shib, 'sprayed at N-day intervals' = har N kunda purkang, 'chemical "
+           "fertilisers' = kimyoviy o'g'itlar). Such general words are never part of a "
+           "product name. Units: kg/ha = kg/ga, g/L = g/l, ml/L = ml/l. Copy every number "
+           "exactly; never convert or round numbers. "),
+    "ru": ("In dose lines, keep ONLY the product name in its original spelling; translate "
+           "every other word into Russian (e.g. 'dosage' = норма, 'repeat N days later' = "
+           "повторить через N дней, 'per hectare' = на гектар, 'foliar application' = "
+           "внекорневая подкормка, 'in irrigation water' = с поливной водой, 'spray' = опрыскивать, 'on infected area' = на поражённый участок). Such general "
+           "words are never part of a product name. "
+           "Units: kg/ha = кг/га, g/L = г/л, ml/L = мл/л. Copy every "
+           "number exactly; never convert or round numbers. "),
+}
+
+
 def glossary_text(language):
     """Glossary lines for the system prompt (empty for English)."""
     terms = GLOSSARY.get(language)
@@ -316,7 +338,8 @@ def system_prompt(language):
         f"Write in {LANGUAGE_NAMES[language]}"
         + (" using the Latin alphabet" if language == "uz" else "") + ". "
         "Keep product names exactly as written in the CONTEXT. "
-        "Use simple words a farmer understands, short bullet points, at most about 200 words. "
+        + DOSE_RULE.get(language, "")
+        + "Use simple words a farmer understands, short bullet points, at most about 200 words. "
         "After each fact, add the id of the context row it comes from, like [KB012]. "
         "Speak directly to the farmer: never write the words 'CONTEXT', 'context' or "
         "'row' in the answer."
@@ -335,7 +358,7 @@ def llm_advice(class_name, rows, language):
         "Write advice with exactly these three Markdown headings (### ...), in this order:\n"
         + "\n".join(f"### {h}" for h in headings) + "\n\n"
         f"Under '{headings[1]}', give the most practical steps first (non-chemical before "
-        "chemical) and at most 3 products with their doses copied exactly from TREATMENT "
+        "chemical) and at most 3 products with their doses (same numbers) from TREATMENT "
         "rows. Products from any other row must never be recommended; if no TREATMENT row "
         "names a product, list no products. "
         "Do not add any other heading or closing remarks.\n\n"
