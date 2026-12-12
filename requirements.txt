@@ -9,8 +9,7 @@ torchvision==0.29.*
 numpy
 pandas
 pillow
-streamlit
-
+streamlit==1.68.*   # same version as tested locally (Streamlit Cloud would take the newest)
 # Reads the API key from .env (on Streamlit Cloud the key comes from "Secrets")
 python-dotenv
 

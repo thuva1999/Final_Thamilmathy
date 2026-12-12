@@ -26,6 +26,7 @@ from advisor import class_label, get_advice, source_citation  # noqa: E402
 from classifier import load_model, classify  # noqa: E402
 import weather  # noqa: E402
 
+LOGO = ROOT / "assets" / "logo.svg"   # cotton boll logo (header + browser tab)
 UPLOADS = ROOT / "uploads"   # only used when the user ticks "allow saving" (gitignored)
 
 LANGUAGES = {"English": "en", "O'zbekcha": "uz", "Русский": "ru"}
@@ -255,6 +256,7 @@ CSS = """
   box-shadow: 0 6px 18px rgba(27, 94, 32, .18); }
 .cc-logo { font-size: 2.3rem; background: rgba(255,255,255,.16); border-radius: 14px;
   width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; }
+.cc-logo img { width: 48px; height: 48px; }
 .cc-title { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
 .cc-tag { font-size: .95rem; opacity: .92; margin-top: 2px; }
 
@@ -330,7 +332,10 @@ def inject_css():
 
 
 def hero(t):
-    st.html(f"""<div class="cc-hero"><div class="cc-logo">🌱</div><div>
+    # st.html removes inline <svg>, so the logo is embedded as an image (data URI)
+    logo = base64.b64encode(LOGO.read_bytes()).decode()
+    st.html(f"""<div class="cc-hero"><div class="cc-logo">
+      <img src="data:image/svg+xml;base64,{logo}" alt="CottonCare logo"></div><div>
       <div class="cc-title">CottonCare</div>
       <div class="cc-tag">{html.escape(t["tagline"])}</div></div></div>""")
 
@@ -682,7 +687,7 @@ Live app: [https://cottoncare.streamlit.app/](https://cottoncare.streamlit.app/)
 
 
 def main():
-    st.set_page_config(page_title="CottonCare", page_icon="🌱", layout="centered",
+    st.set_page_config(page_title="CottonCare", page_icon=str(LOGO), layout="centered",
                        initial_sidebar_state="collapsed")
     use_streamlit_secret()
     inject_css()
