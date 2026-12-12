@@ -6,12 +6,16 @@ source-based advice in English, Uzbek or Russian.
 
 Run from the project folder:  streamlit run app.py
 """
+import base64
+import hashlib
 import html
+import io
 import os
 import sys
 from datetime import datetime
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 from PIL import Image
 
@@ -20,6 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from advisor import class_label, get_advice, source_citation  # noqa: E402
 from classifier import load_model, classify  # noqa: E402
+import weather  # noqa: E402
 
 UPLOADS = ROOT / "uploads"   # only used when the user ticks "allow saving" (gitignored)
 
@@ -56,6 +61,34 @@ UI = {
                       "Always read the product label and follow local rules before using "
                       "any chemical.",
         "privacy": "Your photo is not saved unless you tick the box above.",
+        "page_history": "My checks", "page_weather": "Weather", "page_calendar": "Calendar",
+        "history_empty": "No checks yet. Each photo you check appears here.",
+        "history_note": "Kept only while this page is open; nothing is saved.",
+        "history_clear": "Clear the list",
+        "region": "Your region", "kmh": "km/h",
+        "now": "Now", "temp": "Temperature", "wind": "Wind", "rain_chance": "Rain chance",
+        "spray_title": "Can I spray now?",
+        "spray_ok": "Good time to spray (next {h} hours)",
+        "spray_wait": "Better wait",
+        "reason_wind": "Wind up to {v:.0f} km/h (limit {lim} km/h): the spray drifts away [KB018].",
+        "reason_gust": "Gusts up to {v:.0f} km/h (limit {lim} km/h) [KB018].",
+        "reason_rain": "Rain chance up to {v:.0f}% ({mm:.1f} mm): rain can wash the product off.",
+        "next_window": "Next good time: **{day}, {start:02d}:00–{end:02d}:00**",
+        "no_window": "No good 3-hour time in the next 2 days.",
+        "forecast": "Next 3 days",
+        "col_day": "Day", "col_temp": "Min / max °C",
+        "col_chance": "Rain, %", "col_wind": "Wind, km/h",
+        "spray_rule": "**App rule** (not from a dataset): spray only if, for the next {h} "
+                      "hours, wind ≤ {w} km/h, gusts ≤ {g} km/h and rain chance < {r}%. The "
+                      "knowledge base says: avoid spraying in windy conditions [KB018]. "
+                      "Always follow the product label.",
+        "weather_source": "Weather data: Open-Meteo.com (CC BY 4.0), regional centre.",
+        "weather_error": "Weather data could not be loaded. Please try again later.",
+        "calendar_intro": "What to do at each stage of the cotton season. Every task comes "
+                          "from the treatment knowledge base (row ids in brackets). Months are "
+                          "approximate for Uzbekistan: your local agronomist knows the exact "
+                          "dates for your area.",
+        "this_month": "Now",
     },
     "uz": {
         "page_diagnose": "Bargni tekshirish", "page_about": "Ilova haqida",
@@ -90,6 +123,37 @@ UI = {
                       "kimyoviy vositadan foydalanishdan oldin yorlig'ini o'qing va mahalliy "
                       "qoidalarga amal qiling.",
         "privacy": "Yuqoridagi belgini qo'ymasangiz, suratingiz saqlanmaydi.",
+        "page_history": "Tekshiruvlarim", "page_weather": "Ob-havo", "page_calendar": "Taqvim",
+        "history_empty": "Hali tekshiruv yo'q. Tekshirgan har bir suratingiz shu yerda chiqadi.",
+        "history_note": "Faqat sahifa ochiq turgan paytda saqlanadi; hech narsa yozib "
+                        "olinmaydi.",
+        "history_clear": "Ro'yxatni tozalash",
+        "region": "Viloyatingiz", "kmh": "km/soat",
+        "now": "Hozir", "temp": "Harorat", "wind": "Shamol", "rain_chance": "Yomg'ir ehtimoli",
+        "spray_title": "Hozir purkasam bo'ladimi?",
+        "spray_ok": "Purkash uchun qulay vaqt (keyingi {h} soat)",
+        "spray_wait": "Kutib turgan ma'qul",
+        "reason_wind": "Shamol {v:.0f} km/soatgacha (chegara {lim} km/soat): dori shamolda "
+                       "uchib ketadi [KB018].",
+        "reason_gust": "Shamol zarbi {v:.0f} km/soatgacha (chegara {lim} km/soat) [KB018].",
+        "reason_rain": "Yomg'ir ehtimoli {v:.0f}% gacha ({mm:.1f} mm): yomg'ir dorini yuvib "
+                       "ketishi mumkin.",
+        "next_window": "Keyingi qulay vaqt: **{day}, {start:02d}:00–{end:02d}:00**",
+        "no_window": "Keyingi 2 kunda 3 soatlik qulay vaqt yo'q.",
+        "forecast": "Keyingi 3 kun",
+        "col_day": "Kun", "col_temp": "Min / maks °C",
+        "col_chance": "Yomg'ir, %", "col_wind": "Shamol, km/soat",
+        "spray_rule": "**Ilova qoidasi** (ma'lumotlar to'plamidan emas): keyingi {h} soat "
+                      "davomida shamol ≤ {w} km/soat, shamol zarbi ≤ {g} km/soat va yomg'ir "
+                      "ehtimoli < {r}% bo'lsagina purkang. Bilimlar bazasida: shamolli havoda "
+                      "purkamang [KB018]. Har doim dori yorlig'iga amal qiling.",
+        "weather_source": "Ob-havo ma'lumotlari: Open-Meteo.com (CC BY 4.0), viloyat markazi.",
+        "weather_error": "Ob-havo ma'lumotlarini yuklab bo'lmadi. Keyinroq qayta urinib ko'ring.",
+        "calendar_intro": "G'o'za mavsumining har bir bosqichida nima qilish kerak. Har bir "
+                          "vazifa bilimlar bazasidan olingan (qavs ichida qator raqami). Oylar "
+                          "O'zbekiston uchun taxminiy: aniq muddatlarni mahalliy agronomingiz "
+                          "biladi.",
+        "this_month": "Hozir",
     },
     "ru": {
         "page_diagnose": "Проверить лист", "page_about": "О приложении",
@@ -122,7 +186,58 @@ UI = {
                       "применением любого химического препарата прочитайте этикетку и "
                       "соблюдайте местные правила.",
         "privacy": "Ваше фото не сохраняется, если вы не поставите отметку выше.",
+        "page_history": "Мои проверки", "page_weather": "Погода", "page_calendar": "Календарь",
+        "history_empty": "Проверок пока нет. Каждое проверенное фото появится здесь.",
+        "history_note": "Хранится, только пока страница открыта; ничего не сохраняется.",
+        "history_clear": "Очистить список",
+        "region": "Ваша область", "kmh": "км/ч",
+        "now": "Сейчас", "temp": "Температура", "wind": "Ветер", "rain_chance": "Вероятность дождя",
+        "spray_title": "Можно ли опрыскивать сейчас?",
+        "spray_ok": "Подходящее время для опрыскивания (ближайшие {h} ч)",
+        "spray_wait": "Лучше подождать",
+        "reason_wind": "Ветер до {v:.0f} км/ч (предел {lim} км/ч): раствор сносит ветром [KB018].",
+        "reason_gust": "Порывы до {v:.0f} км/ч (предел {lim} км/ч) [KB018].",
+        "reason_rain": "Вероятность дождя до {v:.0f}% ({mm:.1f} мм): дождь может смыть препарат.",
+        "next_window": "Следующее подходящее время: **{day}, {start:02d}:00–{end:02d}:00**",
+        "no_window": "В ближайшие 2 дня нет подходящих 3 часов подряд.",
+        "forecast": "Ближайшие 3 дня",
+        "col_day": "День", "col_temp": "Мин / макс °C",
+        "col_chance": "Дождь, %", "col_wind": "Ветер, км/ч",
+        "spray_rule": "**Правило приложения** (не из набора данных): опрыскивайте, только если "
+                      "в ближайшие {h} ч ветер ≤ {w} км/ч, порывы ≤ {g} км/ч и вероятность "
+                      "дождя < {r}%. В базе знаний: не опрыскивайте в ветреную погоду [KB018]. "
+                      "Всегда следуйте этикетке препарата.",
+        "weather_source": "Данные о погоде: Open-Meteo.com (CC BY 4.0), областной центр.",
+        "weather_error": "Не удалось загрузить погоду. Попробуйте позже.",
+        "calendar_intro": "Что делать на каждом этапе сезона хлопчатника. Каждая задача взята "
+                          "из базы знаний (номер строки в скобках). Месяцы для Узбекистана "
+                          "приблизительные: точные сроки для вашего района знает местный агроном.",
+        "this_month": "Сейчас",
     },
+}
+
+CALENDAR_FILE = ROOT / "data" / "crop_calendar.csv"
+
+# Crop stages: (icon, name, approximate months in Uzbekistan, months as numbers).
+# The months are APPROXIMATE (not from a dataset) - edit them here if your source differs.
+STAGES = {
+    "before_sowing": ("🧰", {"en": "Before sowing", "uz": "Ekishdan oldin",
+                            "ru": "До посева"},
+                      {"en": "March – early April", "uz": "Mart – aprel boshi",
+                       "ru": "Март – начало апреля"}, [3]),
+    "sowing": ("🌱", {"en": "Sowing and the first two weeks", "uz": "Ekish va dastlabki ikki hafta",
+                     "ru": "Посев и первые две недели"},
+               {"en": "April", "uz": "Aprel", "ru": "Апрель"}, [4]),
+    "seedlings": ("🌿", {"en": "Young plants", "uz": "Yosh o'simliklar",
+                        "ru": "Молодые растения"},
+                  {"en": "May – June", "uz": "May – iyun", "ru": "Май – июнь"}, [5, 6]),
+    "flowering": ("🌼", {"en": "Flowering and bolls", "uz": "Gullash va ko'saklar",
+                        "ru": "Цветение и коробочки"},
+                  {"en": "July – August", "uz": "Iyul – avgust", "ru": "Июль – август"}, [7, 8]),
+    "harvest": ("🧺", {"en": "Harvest and after", "uz": "Hosil yig'ish va undan keyin",
+                      "ru": "Уборка и после неё"},
+                {"en": "September – February", "uz": "Sentyabr – fevral",
+                 "ru": "Сентябрь – февраль"}, [9, 10, 11, 12, 1, 2]),
 }
 
 # Look of each confidence band: icon + label + colour (never colour alone)
@@ -179,6 +294,33 @@ CSS = """
 [data-testid="stMarkdownContainer"] h3 { font-size: 1.12rem; font-weight: 800;
   color: #1b5e20; padding: .9rem 0 .2rem; }
 [data-testid="stExpander"] details { border-radius: 12px; }
+
+.cc-hist { display: flex; gap: 12px; align-items: center; background: #fff;
+  border: 1px solid #e3e8df; border-left: 6px solid var(--c); border-radius: 14px;
+  padding: 8px 12px; margin: 8px 0; }
+.cc-hist img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+.cc-hist .nm { font-weight: 800; color: #1f2a1f; }
+.cc-hist .sub { font-size: .85rem; color: #4a564a; }
+.cc-now-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0; }
+.cc-now-row > div { background: #fff; border: 1px solid #e3e8df; border-radius: 14px;
+  padding: 10px 6px; text-align: center; }
+.cc-now-row .ic { font-size: 1.3rem; }
+.cc-now-row .v { font-size: 1.3rem; font-weight: 800; color: #1f2a1f; }
+.cc-now-row .l { font-size: .78rem; color: #4a564a; line-height: 1.2; }
+.cc-spray { border-radius: 16px; padding: 14px 18px; background: #fff;
+  border: 1px solid #e3e8df; border-left: 7px solid var(--c); margin: 8px 0; }
+.cc-spray .big { font-size: 1.25rem; font-weight: 800; color: #1f2a1f; }
+.cc-spray ul { margin: 6px 0 0 1.1rem; padding: 0; font-size: .92rem; }
+.cc-stage { background: #fff; border: 1px solid #e3e8df; border-radius: 16px;
+  padding: 12px 16px; margin: 10px 0; }
+.cc-stage.now { border: 2px solid #2e7d32; box-shadow: 0 3px 12px rgba(46,125,50,.15); }
+.cc-stage .hd { display: flex; justify-content: space-between; align-items: center;
+  font-weight: 800; font-size: 1.05rem; color: #1b5e20; }
+.cc-stage .mo { font-size: .85rem; color: #4a564a; font-weight: 600; }
+.cc-stage ul { margin: 6px 0 0 1.1rem; padding: 0; font-size: .93rem; line-height: 1.5; }
+.cc-stage .kb { color: #6b776b; font-size: .8rem; }
+.cc-now { background: #2e7d32; color: #fff; border-radius: 999px; padding: 1px 9px;
+  font-size: .78rem; margin-left: 6px; }
 </style>
 """
 
@@ -299,6 +441,141 @@ def advice_section(top, band, lang, t):
             st.caption(advice.note)
 
 
+# ---------- History of checks (this browser session only) ----------
+
+def add_to_history(photo_bytes, image, top, band):
+    """Remember one check in st.session_state (never on disk); same photo only once."""
+    history = st.session_state.setdefault("history", [])
+    photo_id = hashlib.md5(photo_bytes).hexdigest()
+    if any(item["id"] == photo_id for item in history):
+        return
+    thumb = image.convert("RGB").copy()
+    thumb.thumbnail((128, 128))
+    buffer = io.BytesIO()
+    thumb.save(buffer, format="JPEG", quality=80)
+    history.insert(0, {"id": photo_id, "time": datetime.now(), "top": top, "band": band,
+                       "thumb": buffer.getvalue()})
+
+
+def history_page(lang, t):
+    history = st.session_state.get("history", [])
+    st.caption("🔒 " + t["history_note"])
+    if not history:
+        note("tip", "🕘", t["history_empty"])
+        return
+    for item in history:
+        (best, p_best), (second, _) = item["top"][0], item["top"][1]
+        band = item["band"]
+        icon, badge_key = BAND_LOOK[band]
+        if band == "high":
+            name = class_label(best, lang)
+        elif band == "medium":
+            name = f'{class_label(best, lang)} {t["or"]} {class_label(second, lang)}'
+        else:
+            name = t["low"]
+        img = base64.b64encode(item["thumb"]).decode()
+        st.html(f"""<div class="cc-hist cc-{band}"><img src="data:image/jpeg;base64,{img}">
+          <div><div class="nm">{html.escape(name)}</div>
+          <div class="sub">{icon} {html.escape(t[badge_key])} · {t["confidence"]} {p_best:.0%}
+          · {item["time"]:%d.%m %H:%M}</div></div></div>""")
+    if st.button(t["history_clear"]):
+        st.session_state["history"] = []
+        st.rerun()
+
+
+# ---------- Weather and spray check ----------
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def cached_forecast(region):
+    """Forecast per region, refreshed every 30 minutes."""
+    _, lat, lon = weather.REGIONS[region]
+    return weather.get_forecast(lat, lon)
+
+
+def weather_page(lang, t):
+    region = st.selectbox(t["region"], list(weather.REGIONS), key="region",
+                          format_func=lambda k: weather.region_name(k, lang))
+    try:
+        forecast = cached_forecast(region)
+    except Exception:
+        note("warn", "⚠️", t["weather_error"])
+        return
+    now = forecast["current"]
+    current_hour = datetime.fromisoformat(now["time"]).replace(minute=0)
+    chance = next((r["rain_chance"] for r in weather.hourly_rows(forecast)
+                   if r["time"] == current_hour), 0)
+    boxes = [("🌡️", t["temp"], f'{now["temperature_2m"]:.0f} °C'),
+             ("💨", t["wind"], f'{now["wind_speed_10m"]:.0f} {t["kmh"]}'),
+             ("🌧️", t["rain_chance"], f"{chance:.0f}%")]
+    st.html('<div class="cc-now-row">' + "".join(
+        f'<div><div class="ic">{ic}</div><div class="v">{html.escape(v)}</div>'
+        f'<div class="l">{html.escape(label)}</div></div>' for ic, label, v in boxes) + "</div>")
+
+    step("💧", t["spray_title"])
+    check = weather.spray_check(forecast)
+    if check["ok"]:
+        look, title, items = "high", "✅ " + t["spray_ok"].format(h=weather.CHECK_HOURS), []
+    else:
+        look, title = "medium", "⏳ " + t["spray_wait"]
+        items = []
+        for reason in check["reasons"]:
+            if reason[0] == "wind":
+                items.append(t["reason_wind"].format(v=reason[1], lim=weather.MAX_WIND))
+            elif reason[0] == "gust":
+                items.append(t["reason_gust"].format(v=reason[1], lim=weather.MAX_GUST))
+            else:
+                items.append(t["reason_rain"].format(v=reason[1], mm=reason[2]))
+    if check["window"] and not check["ok"]:
+        start, end = check["window"]
+        window = t["next_window"].format(day=f"{start:%d.%m}", start=start.hour, end=end)
+    elif not check["window"]:
+        window = t["no_window"]
+    else:
+        window = ""
+    window_html = html.escape(window).replace("**", "")
+    lis = "".join(f"<li>{html.escape(x)}</li>" for x in items)
+    st.html(f"""<div class="cc-spray cc-{look}"><div class="big">{html.escape(title)}</div>
+      {f"<ul>{lis}</ul>" if lis else ""}
+      {f'<div style="margin-top:6px">{window_html}</div>' if window_html else ""}</div>""")
+    note("tip", "ℹ️", t["spray_rule"].format(h=weather.CHECK_HOURS, w=weather.MAX_WIND,
+                                             g=weather.MAX_GUST, r=weather.MAX_RAIN_CHANCE))
+
+    step("📅", t["forecast"])
+    d = forecast["daily"]
+    table = pd.DataFrame({
+        t["col_day"]: [datetime.fromisoformat(x).strftime("%d.%m") for x in d["time"]],
+        t["col_temp"]: [f"{lo:.0f} / {hi:.0f}" for lo, hi in
+                        zip(d["temperature_2m_min"], d["temperature_2m_max"])],
+        t["col_chance"]: d["precipitation_probability_max"],
+        t["col_wind"]: [round(x) for x in d["wind_speed_10m_max"]],
+    })
+    st.dataframe(table, hide_index=True, width="stretch")
+    st.caption(t["weather_source"])
+
+
+# ---------- Crop calendar ----------
+
+@st.cache_data
+def load_calendar():
+    return pd.read_csv(CALENDAR_FILE, encoding="utf-8")
+
+
+def calendar_page(lang, t):
+    note("tip", "🗓️", t["calendar_intro"])
+    tasks = load_calendar()
+    month = datetime.now().month
+    for key, (icon, names, months, month_numbers) in STAGES.items():
+        is_now = month in month_numbers
+        lis = "".join(
+            f'<li>{html.escape(r[f"task_{lang}"])} <span class="kb">[{r.kb_rows}]</span></li>'
+            for _, r in tasks[tasks["stage"] == key].iterrows())
+        badge = f'<span class="cc-now">{html.escape(t["this_month"])}</span>' if is_now else ""
+        st.html(f"""<div class="cc-stage{' now' if is_now else ''}">
+          <div class="hd"><span>{icon} {html.escape(names[lang])}{badge}</span>
+          <span class="mo">{html.escape(months[lang])}</span></div><ul>{lis}</ul></div>""")
+    st.caption(source_citation())
+
+
 def diagnose_page(lang, t):
     step(1, t["step_photo"])
     note("tip", "📸", t["tip"])
@@ -311,6 +588,7 @@ def diagnose_page(lang, t):
     image = Image.open(photo_file)
     model, info = get_model()
     top, band = classify(image, model, info)
+    add_to_history(photo_file.getvalue(), image, top, band)
 
     step(2, t["step_result"])
     col_photo, col_result = st.columns([2, 3], vertical_alignment="center")
@@ -364,6 +642,17 @@ def about_page():
 Photos are processed in memory and are **not saved** unless you tick
 "allow saving my photo to improve the model". In the online version, saved photos
 are kept only on the server's temporary disk and are deleted when the app restarts.
+The "My checks" list (small preview + result) lives only in your open browser tab
+and disappears when you close or reload the page.
+
+### Weather and calendar
+- **Weather:** forecast from [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0) for the
+  regional centre. The "can I spray now?" check is a simple app rule (next
+  {weather.CHECK_HOURS} hours: wind ≤ {weather.MAX_WIND} km/h, gusts ≤ {weather.MAX_GUST} km/h,
+  rain chance < {weather.MAX_RAIN_CHANCE}%), based on the knowledge-base advice to avoid
+  spraying in windy conditions (KB018). It does not replace the product label.
+- **Calendar:** every task comes from a knowledge-base row (row ids shown). The months per
+  crop stage are approximate for Uzbekistan and are not from a dataset.
 
 ### Datasets (please cite)
 1. *SAR-CLD-2024: cotton leaf disease dataset.* Daffodil International University.
@@ -402,10 +691,18 @@ def main():
     t = UI[lang]
     hero(t)
 
-    check_tab, about_tab = st.tabs([f'🔍 {t["page_diagnose"]}', f'ℹ️ {t["page_about"]}'])
-    with check_tab:
+    tabs = st.tabs([f'🔍 {t["page_diagnose"]}', f'🕘 {t["page_history"]}',
+                    f'🌤️ {t["page_weather"]}', f'🗓️ {t["page_calendar"]}',
+                    f'ℹ️ {t["page_about"]}'])
+    with tabs[0]:
         diagnose_page(lang, t)
-    with about_tab:
+    with tabs[1]:
+        history_page(lang, t)
+    with tabs[2]:
+        weather_page(lang, t)
+    with tabs[3]:
+        calendar_page(lang, t)
+    with tabs[4]:
         about_page()
 
 

@@ -47,6 +47,14 @@ It opens at http://localhost:8501. It needs `models/cottoncare_model.pt` (made b
 `src/train_cnn.py` + `src/evaluate.py`). Without an LLM key the advice is shown
 directly from the knowledge base.
 
+App tabs: **Check a leaf** (photo → result → advice), **My checks** (results of this
+browser session only, nothing saved), **Weather** (Open-Meteo forecast for the regional
+centre + a simple "can I spray now?" rule: wind ≤ 15 km/h, gusts ≤ 25 km/h, rain chance
+< 50% for 6 hours; app rule based on KB018), **Calendar** (season tasks by crop stage
+from `data/crop_calendar.csv`; every task cites knowledge-base rows; months are
+approximate) and **About**. Weather data: [Open-Meteo.com](https://open-meteo.com/),
+CC BY 4.0, no API key needed.
+
 ## Deploy (Streamlit Community Cloud, free)
 The repo already holds everything the app needs online: `app.py`, `src/`,
 `models/cottoncare_model.pt` + `models/model_info.json`, `data/knowledge_base.csv`,
