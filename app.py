@@ -576,7 +576,8 @@ def calendar_page(lang, t):
     st.caption(source_citation())
 
 
-def diagnose_page(lang, t):
+def diagnose_page(lang, t, show_advice=True):
+    """show_advice=False: tab not open -> keep the photo, but do not wait for the AI."""
     step(1, t["step_photo"])
     note("tip", "📸", t["tip"])
     photo_file = photo_input(t)
@@ -589,6 +590,8 @@ def diagnose_page(lang, t):
     model, info = get_model()
     top, band = classify(image, model, info)
     add_to_history(photo_file.getvalue(), image, top, band)
+    if not show_advice:
+        return
 
     step(2, t["step_result"])
     col_photo, col_result = st.columns([2, 3], vertical_alignment="center")
@@ -685,25 +688,29 @@ def main():
     inject_css()
 
     choice = st.segmented_control("Language / Til / Язык", list(LANGUAGES),
-                                  default="English", key="language",
+                                  default="English", key="language", required=True,
                                   label_visibility="collapsed")
     lang = LANGUAGES[choice or "English"]
     t = UI[lang]
     hero(t)
 
-    tabs = st.tabs([f'🔍 {t["page_diagnose"]}', f'🕘 {t["page_history"]}',
-                    f'🌤️ {t["page_weather"]}', f'🗓️ {t["page_calendar"]}',
-                    f'ℹ️ {t["page_about"]}'])
+    labels = [f'🔍 {t["page_diagnose"]}', f'🕘 {t["page_history"]}',
+              f'🌤️ {t["page_weather"]}', f'🗓️ {t["page_calendar"]}', f'ℹ️ {t["page_about"]}']
+    # Lazy tabs: only the open tab is built, so switching language or tab is quick.
+    # The key includes the language (labels change), and the open tab is remembered.
+    index = st.session_state.get("tab_index", 0)
+    tabs = st.tabs(labels, key=f"tabs_{lang}", default=labels[index], on_change="rerun")
+    index = next((i for i, tab in enumerate(tabs) if tab.open), 0)
+    st.session_state["tab_index"] = index
+    pages = {1: lambda: history_page(lang, t), 2: lambda: weather_page(lang, t),
+             3: lambda: calendar_page(lang, t), 4: about_page}
+    if index in pages:
+        with tabs[index]:
+            pages[index]()
+    # The leaf tab is always built (last), so the uploaded photo is kept when the
+    # user looks at another tab; the slow AI advice is only made when it is open.
     with tabs[0]:
-        diagnose_page(lang, t)
-    with tabs[1]:
-        history_page(lang, t)
-    with tabs[2]:
-        weather_page(lang, t)
-    with tabs[3]:
-        calendar_page(lang, t)
-    with tabs[4]:
-        about_page()
+        diagnose_page(lang, t, show_advice=(index == 0))
 
 
 main()
