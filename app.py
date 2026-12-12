@@ -254,7 +254,7 @@ CSS = """
   border-radius: 18px; color: #fff; margin-bottom: 6px;
   background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #66a35a 100%);
   box-shadow: 0 6px 18px rgba(27, 94, 32, .18); }
-.cc-logo { font-size: 2.3rem; background: rgba(255,255,255,.16); border-radius: 14px;
+.cc-logo { font-size: 2.3rem; background: #fff; border-radius: 14px;
   width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; }
 .cc-logo img { width: 48px; height: 48px; }
 .cc-title { font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
