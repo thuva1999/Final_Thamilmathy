@@ -7,10 +7,13 @@ training code (and does not download ImageNet weights on every start).
   top, band = classify(image, model, info)
     top  : list of (class name, probability), best first (3 entries)
     band : "high", "medium" or "low" (confidence rule from Step 5)
+
+  looks_like_cotton(image, model, info)   False = probably not a cotton leaf (Step 10)
 """
 import json
 from pathlib import Path
 
+import numpy as np
 import torch
 from PIL import Image, ImageOps
 from torch import nn
@@ -19,6 +22,7 @@ from torchvision import models, transforms
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_FILE = ROOT / "models/cottoncare_model.pt"
 INFO_FILE = ROOT / "models/model_info.json"
+UNKNOWN_FILE = ROOT / "models/unknown_check.npz"   # made by src/unknown_check.py
 
 
 def load_model():
@@ -38,6 +42,11 @@ def load_model():
         transforms.Normalize(ckpt["mean"], ckpt["std"]),
     ])
     info["classes"] = ckpt["classes"]
+    if UNKNOWN_FILE.exists():    # missing only before src/unknown_check.py ran once
+        with np.load(UNKNOWN_FILE) as rule:
+            info["unknown_check"] = {"train": rule["train"].astype(np.float32),
+                                     "threshold": float(rule["threshold"]),
+                                     "neighbours": int(rule["neighbours"])}
     return model, info
 
 
@@ -63,6 +72,18 @@ def classify(image: Image.Image, model, info, k=3):
     values, idx = probs.topk(k)
     top = [(info["classes"][i], float(p)) for p, i in zip(values, idx)]
     return top, confidence_band(top[0][1], info["thresholds"])
+
+
+@torch.no_grad()
+def looks_like_cotton(image: Image.Image, model, info):
+    """Compare the photo's 576 features with the cotton training photos: is the average
+    similarity to the 5 most similar ones high enough? (It is a check, not a proof.)"""
+    x = info["transform"](prepare(image)).unsqueeze(0)
+    features = model.avgpool(model.features(x)).flatten().numpy()
+    rule = info["unknown_check"]
+    similarity = rule["train"] @ (features / np.linalg.norm(features))
+    closest = np.sort(similarity)[-rule["neighbours"]:]
+    return bool(closest.mean() >= rule["threshold"])
 
 
 if __name__ == "__main__":

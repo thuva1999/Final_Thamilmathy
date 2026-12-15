@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from advisor import class_label, get_advice, source_citation  # noqa: E402
-from classifier import load_model, classify  # noqa: E402
+from classifier import classify, load_model, looks_like_cotton  # noqa: E402
 import weather  # noqa: E402
 from scanner import scan_leaf  # noqa: E402
 
@@ -49,6 +49,14 @@ UI = {
         "scan_blocked": "The camera could not start. Allow the camera in your browser, or use "
                         "your phone's own camera:",
         "scan_phone": "Open phone camera",
+        "not_cotton_badge": "Check the photo",
+        "not_cotton": "This does not look like a cotton leaf",
+        "not_cotton_why": "The app only knows cotton leaves, so it gives no diagnosis here. "
+                          "**Is it cotton?** Then the photo may be blurred, too dark or too "
+                          "far away: take a new close-up of one leaf on the plant.",
+        "is_cotton": "It is a cotton leaf – show the result",
+        "less_sure": "This photo looks different from the cotton photos the app knows. **The "
+                     "result is less reliable**, so please ask an agronomist.",
         "upload": "Upload a photo",
         "upload_label": "Choose a leaf photo (JPG or PNG). On a phone you can also take a "
                         "new photo with your camera here.",
@@ -116,6 +124,15 @@ UI = {
         "scan_blocked": "Kamera ishga tushmadi. Brauzerda kameraga ruxsat bering yoki "
                         "telefoningiz kamerasidan foydalaning:",
         "scan_phone": "Telefon kamerasini ochish",
+        "not_cotton_badge": "Suratni tekshiring",
+        "not_cotton": "Bu g'o'za bargiga o'xshamaydi",
+        "not_cotton_why": "Ilova faqat g'o'za barglarini biladi, shuning uchun bu yerda tashxis "
+                          "qo'ymaydi. **Bu g'o'zami?** Unda surat xira, qorong'i yoki juda "
+                          "uzoqdan olingan bo'lishi mumkin: o'simlikdagi bitta bargni yaqindan "
+                          "qayta suratga oling.",
+        "is_cotton": "Bu g'o'za bargi – natijani ko'rsatish",
+        "less_sure": "Bu surat ilova biladigan g'o'za suratlaridan farq qiladi. **Natija kamroq "
+                     "ishonchli**, iltimos, agronomdan so'rang.",
         "upload": "Surat yuklash",
         "upload_label": "Barg suratini tanlang (JPG yoki PNG). Telefonda shu yerda kamera "
                         "bilan yangi surat ham olishingiz mumkin.",
@@ -186,6 +203,14 @@ UI = {
         "scan_blocked": "Камера не запустилась. Разрешите доступ к камере в браузере или "
                         "используйте камеру телефона:",
         "scan_phone": "Открыть камеру телефона",
+        "not_cotton_badge": "Проверьте фото",
+        "not_cotton": "Это не похоже на лист хлопчатника",
+        "not_cotton_why": "Приложение знает только листья хлопчатника, поэтому здесь не ставит "
+                          "диагноз. **Это хлопчатник?** Тогда фото может быть размытым, тёмным "
+                          "или снятым издалека: снимите крупным планом один лист на растении.",
+        "is_cotton": "Это лист хлопчатника – показать результат",
+        "less_sure": "Это фото отличается от фото хлопчатника, которые знает приложение. "
+                     "**Результат менее надёжен**, посоветуйтесь с агрономом.",
         "upload": "Загрузить фото",
         "upload_label": "Выберите фото листа (JPG или PNG). На телефоне здесь можно "
                         "также сделать новое фото камерой.",
@@ -380,7 +405,7 @@ def bar_row(label, p):
 
 @st.cache_resource
 def get_model():
-    """Load the classifier once per server (not on every click)."""
+    """Load the classifier and the cotton leaf check once per server (not on every click)."""
     return load_model()
 
 
@@ -637,6 +662,25 @@ def calendar_page(lang, t):
     st.caption(source_citation())
 
 
+def confirm_cotton(photo_id):
+    st.session_state["confirmed_cotton"].add(photo_id)
+
+
+def not_cotton_card(image, photo_id, t):
+    """The photo is unlike the cotton training photos: no diagnosis and no advice, unless
+    the user confirms that it is a cotton leaf."""
+    step(2, t["step_result"])
+    col_photo, col_text = st.columns([2, 3], vertical_alignment="center")
+    with col_photo:
+        st.image(image, width="stretch")
+    with col_text:
+        st.html(f"""<div class="cc-card cc-low">
+          <span class="cc-badge">🍃 {html.escape(t["not_cotton_badge"])}</span>
+          <div class="cc-name">{html.escape(t["not_cotton"])}</div></div>""")
+    note("warn", "📷", t["not_cotton_why"])
+    st.button(t["is_cotton"], key="is_cotton", on_click=confirm_cotton, args=(photo_id,))
+
+
 def diagnose_page(lang, t, show_advice=True):
     """show_advice=False: tab not open -> keep the photo, but do not wait for the AI."""
     step(1, t["step_photo"])
@@ -649,6 +693,12 @@ def diagnose_page(lang, t, show_advice=True):
 
     image = Image.open(photo_file)
     model, info = get_model()
+    photo_id = hashlib.md5(photo_file.getvalue()).hexdigest()
+    known = looks_like_cotton(image, model, info)
+    if not known and photo_id not in st.session_state.setdefault("confirmed_cotton", set()):
+        if show_advice:
+            not_cotton_card(image, photo_id, t)
+        return
     top, band = classify(image, model, info)
     add_to_history(photo_file.getvalue(), image, top, band)
     if not show_advice:
@@ -660,12 +710,13 @@ def diagnose_page(lang, t, show_advice=True):
         st.image(image, width="stretch")
     with col_result:
         result_card(top, band, lang, t)
+    if not known:
+        note("warn", "⚠️", t["less_sure"])
 
     advice_section(top, band, lang, t)
     note("warn", "⚠️", t["disclaimer"])
 
     # Save each photo once (the page also re-runs on every language or tab change)
-    photo_id = hashlib.md5(photo_file.getvalue()).hexdigest()
     saved_ids = st.session_state.setdefault("saved_ids", set())
     if allow_save and photo_id not in saved_ids:
         save_photo(photo_file, top)
@@ -682,11 +733,13 @@ def about_page():
 1. **Computer vision.** A MobileNetV3-Small network (ImageNet weights, fine-tuned with
    augmentation) sorts the photo into one of 7 classes:
    {", ".join(info["classes"])}.
-2. **Confidence rule.** If the best class has at least {info["thresholds"]["high"]:.0%}
+2. **Cotton leaf check.** The photo's features are compared with the cotton training photos.
+   If they are too different, the app gives no diagnosis (you can still ask for the result).
+3. **Confidence rule.** If the best class has at least {info["thresholds"]["high"]:.0%}
    probability, the app gives a diagnosis. Between {info["thresholds"]["low"]:.0%} and
    {info["thresholds"]["high"]:.0%} it says "possibly A or B" and how to tell them apart.
    Below {info["thresholds"]["low"]:.0%} it asks for a clearer photo.
-3. **Advice (retrieval + language model).** The rows for the predicted problem are taken
+4. **Advice (retrieval + language model).** The rows for the predicted problem are taken
    from a published cotton treatment table. Google Gemini rewrites only these rows into
    short advice in English, Uzbek or Russian. If the AI answer contains numbers that are
    not in the table, or the AI is not available, the table rows are shown directly.
@@ -698,8 +751,12 @@ def about_page():
   leaves only): accuracy **{ext["EWU external"]["accuracy"]:.1%}**. These are picked leaves
   photographed on paper, so the model is much weaker on photos that look different from
   its training photos. Please follow the photo tip.
+- Leaves of other plants (231 PlantDoc test photos): about **7%** still get a confident cotton
+  diagnosis (before the cotton leaf check: about 61%). For apple leaves it is 5 of 29.
 
 ### Limits
+- The cotton leaf check can be wrong in both directions: some other leaves pass, and unusual,
+  blurred or very close photos of real cotton can be refused.
 - Only the 7 classes above are known. Other diseases (for example Fusarium or
   Verticillium wilt) will be given a wrong class, sometimes with high confidence.
 - Uzbek and Russian texts were machine-assisted and still need a check by a native speaker.
@@ -732,9 +789,12 @@ and disappears when you close or reload the page.
 3. *A Comprehensive Dataset of Cotton Plant Diseases for National Disease Identification and Treatment Guidance* (cotton disease treatment dataset). Mendeley Data, 2025.
    DOI [10.17632/533j2mzd4s.1](https://doi.org/10.17632/533j2mzd4s.1).
    Used as the knowledge base for the advice.
+4. *PlantDoc: A Dataset for Visual Plant Disease Detection.* Singh et al., IIT Gandhinagar,
+   CoDS-COMAD 2020. DOI [10.1145/3371158.3371196](https://doi.org/10.1145/3371158.3371196).
+   Leaves of other plants, used to set and test the cotton leaf check.
 
 ### Licence
-All three datasets are published under
+All four datasets are published under
 [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 **Changes made:** the image datasets were only used to train and test the model (no images
 are shown or shared by this app). The treatment table is shown in a cleaned form: empty

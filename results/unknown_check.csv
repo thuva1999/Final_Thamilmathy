@@ -1,0 +1,26 @@
+rule,photos,n,accepted,rejected
+confidence,Cotton test (SAR-CLD),319,0.953,0.047
+confidence,"Cotton, other dataset (EWU)",1082,0.64,0.36
+confidence,"Other leaves, seen plants",159,0.648,0.352
+confidence,"Other leaves, unseen plants",72,0.514,0.486
+confidence,  of these: apple,29,0.655,0.345
+distance,Cotton test (SAR-CLD),319,0.937,0.063
+distance,"Cotton, other dataset (EWU)",1082,0.174,0.826
+distance,"Other leaves, seen plants",159,0.025,0.975
+distance,"Other leaves, unseen plants",72,0.028,0.972
+distance,  of these: apple,29,0.069,0.931
+classifier,Cotton test (SAR-CLD),319,0.912,0.088
+classifier,"Cotton, other dataset (EWU)",1082,0.419,0.581
+classifier,"Other leaves, seen plants",159,0.013,0.987
+classifier,"Other leaves, unseen plants",72,0.014,0.986
+classifier,  of these: apple,29,0.0,1.0
+distance (app),Cotton test (SAR-CLD),319,0.981,0.019
+app: check + confidence,Cotton test (SAR-CLD),319,0.934,0.066
+distance (app),"Cotton, other dataset (EWU)",1082,0.331,0.669
+app: check + confidence,"Cotton, other dataset (EWU)",1082,0.205,0.795
+distance (app),"Other leaves, seen plants",159,0.082,0.918
+app: check + confidence,"Other leaves, seen plants",159,0.075,0.925
+distance (app),"Other leaves, unseen plants",72,0.069,0.931
+app: check + confidence,"Other leaves, unseen plants",72,0.069,0.931
+distance (app),  of these: apple,29,0.172,0.828
+app: check + confidence,  of these: apple,29,0.172,0.828

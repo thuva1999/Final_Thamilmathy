@@ -57,7 +57,7 @@ CC BY 4.0, no API key needed.
 
 ## Deploy (Streamlit Community Cloud, free)
 The repo already holds everything the app needs online: `app.py`, `src/`,
-`models/cottoncare_model.pt` + `models/model_info.json`, `data/knowledge_base.csv`,
+`models/cottoncare_model.pt` + `models/model_info.json` + `models/unknown_check.npz`, `data/knowledge_base.csv`,
 `.streamlit/config.toml` and the app-only `requirements.txt`. No images are uploaded.
 
 1. Go to https://share.streamlit.io and sign in with the GitHub account that owns this repo.
@@ -93,8 +93,9 @@ Please cite these datasets if you use this project. Copy the full author list fr
 1. *SAR-CLD-2024* (cotton leaf disease dataset). Daffodil International University. Mendeley Data, 2024. DOI: [10.17632/b3jy2p6k8w](https://doi.org/10.17632/b3jy2p6k8w). Described in *Data in Brief*, 2024.
 2. *Cotton Leaf Image Dataset for Disease Classification.* East West University. Mendeley Data, 2025. DOI: [10.17632/t9hgvk2h9p.1](https://doi.org/10.17632/t9hgvk2h9p.1).
 3. *A Comprehensive Dataset of Cotton Plant Diseases for National Disease Identification and Treatment Guidance* (cotton disease treatment dataset). Mendeley Data, 2025. DOI: [10.17632/533j2mzd4s.1](https://doi.org/10.17632/533j2mzd4s.1).
+4. *PlantDoc: A Dataset for Visual Plant Disease Detection.* Singh, Jain, Jain, Kayal, Kumawat, Batra (IIT Gandhinagar), CoDS-COMAD 2020. DOI: [10.1145/3371158.3371196](https://doi.org/10.1145/3371158.3371196), photos: https://github.com/pratikkayal/PlantDoc-Dataset. Used only to set and test the "not a cotton leaf" check (`src/unknown_check.py`): all test photos + up to 20 training photos per class, in `data/raw/plantdoc/repo/train` and `.../test`.
 
-Licence: all three datasets are **CC BY 4.0** (checked on Mendeley Data, 2026-12-10). No images are in this repo or in the app. The treatment table is redistributed in cleaned form as `data/knowledge_base.csv`. Changes made: empty rows removed, feature-name typos fixed, row ids KB001–KB071 added, features grouped into advice parts.
+Licence: all four datasets are **CC BY 4.0** (Mendeley datasets checked 2026-12-10, PlantDoc 2026-12-15). No images are in this repo or in the app. The treatment table is redistributed in cleaned form as `data/knowledge_base.csv`. Changes made: empty rows removed, feature-name typos fixed, row ids KB001–KB071 added, features grouped into advice parts.
 
 ## Project structure
 ```
