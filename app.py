@@ -386,11 +386,15 @@ def photo_input(t):
     """Camera or upload; returns the uploaded file (or None)."""
     # Upload is the default; the live camera starts only when the user picks it
     # (st.tabs would start the camera at once, even in a hidden tab).
-    choice = st.radio(t["photo_source"], [t["upload"], t["camera"]], horizontal=True,
+    # The fixed keys matter: without them Streamlit identifies a widget by its label, so
+    # changing the language made a new, empty widget and the photo + result disappeared.
+    choice = st.radio(t["photo_source"], ["upload", "camera"], horizontal=True,
+                      format_func=lambda option: t[option], key="photo_source",
                       label_visibility="collapsed")
-    if choice == t["camera"]:
-        return st.camera_input(t["camera"], label_visibility="collapsed")
-    return st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"])
+    if choice == "camera":
+        return st.camera_input(t["camera"], key="camera_photo", label_visibility="collapsed")
+    return st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"],
+                            key="uploaded_photo")
 
 
 def save_photo(photo_file, top):
@@ -586,7 +590,7 @@ def diagnose_page(lang, t, show_advice=True):
     step(1, t["step_photo"])
     note("tip", "📸", t["tip"])
     photo_file = photo_input(t)
-    allow_save = st.checkbox(t["save"])
+    allow_save = st.checkbox(t["save"], key="allow_save")
     st.caption("🔒 " + t["privacy"])
     if photo_file is None:
         return
@@ -608,8 +612,12 @@ def diagnose_page(lang, t, show_advice=True):
     advice_section(top, band, lang, t)
     note("warn", "⚠️", t["disclaimer"])
 
-    if allow_save:
+    # Save each photo once (the page also re-runs on every language or tab change)
+    photo_id = hashlib.md5(photo_file.getvalue()).hexdigest()
+    saved_ids = st.session_state.setdefault("saved_ids", set())
+    if allow_save and photo_id not in saved_ids:
         save_photo(photo_file, top)
+        saved_ids.add(photo_id)
         st.toast(t["saved"])
 
 
