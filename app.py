@@ -22,6 +22,20 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 
+
+def drop_old_modules():
+    """After a push, Streamlit Cloud can run the new app.py with the old src modules still
+    in memory (ImportError). Forget them once when a file changed, so they load again."""
+    names = ("knowledge_base", "advisor", "classifier", "weather")
+    version = tuple((ROOT / "src" / f"{name}.py").stat().st_mtime_ns for name in names)
+    if getattr(sys, "cottoncare_version", None) != version:
+        for name in names:
+            sys.modules.pop(name, None)
+        sys.cottoncare_version = version
+
+
+drop_old_modules()
+
 from advisor import class_label, get_advice, source_citation  # noqa: E402
 from classifier import classify, load_model, looks_like_cotton  # noqa: E402
 import weather  # noqa: E402
