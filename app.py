@@ -434,6 +434,9 @@ def advice_section(top, band, lang, t):
     step(3, t["step_advice"])
     with st.spinner(t["thinking"]):
         advice = cached_advice(tuple(top), band, lang)
+        # The AI failed (no key, timeout ...): forget this answer, so the next try asks again
+        if advice.method == "fallback" and advice.note:
+            cached_advice.clear(tuple(top), band, lang)
     with st.container(border=True, key="advice"):
         st.markdown(advice.markdown)
         if advice.method == "llm":
