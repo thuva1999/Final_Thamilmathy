@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from advisor import class_label, get_advice, source_citation  # noqa: E402
 from classifier import load_model, classify  # noqa: E402
 import weather  # noqa: E402
+from scanner import scan_leaf  # noqa: E402
 
 LOGO = ROOT / "assets" / "logo.svg"   # cotton boll logo (header + browser tab)
 UPLOADS = ROOT / "uploads"   # only used when the user ticks "allow saving" (gitignored)
@@ -42,7 +43,13 @@ UI = {
         "tip": "**Photo tip:** a close-up of **one leaf on the plant**, in daylight, with "
                "the leaf filling most of the picture. The model was trained on such photos "
                "and is much less reliable on picked leaves or whole plants.",
-        "camera": "Take a photo", "upload": "Upload a photo",
+        "camera": "Scan a leaf", "scan_again": "Scan another leaf",
+        "scan_hint": "Put one leaf inside the frame", "scan_shot": "Take the photo",
+        "scan_flash": "Flash on / off",
+        "scan_blocked": "The camera could not start. Allow the camera in your browser, or use "
+                        "your phone's own camera:",
+        "scan_phone": "Open phone camera",
+        "upload": "Upload a photo",
         "upload_label": "Choose a leaf photo (JPG or PNG). On a phone you can also take a "
                         "new photo with your camera here.",
         "photo_source": "Photo source",
@@ -103,7 +110,13 @@ UI = {
                "yorug'likda yaqindan, barg rasmning katta qismini egallaydigan qilib "
                "suratga oling. Uzilgan barglar yoki butun o'simlik suratlarida model "
                "ancha kam ishonchli.",
-        "camera": "Suratga olish", "upload": "Surat yuklash",
+        "camera": "Bargni skanerlash", "scan_again": "Boshqa bargni skanerlash",
+        "scan_hint": "Bitta bargni ramka ichiga joylang", "scan_shot": "Suratga olish",
+        "scan_flash": "Chiroqni yoqish / o'chirish",
+        "scan_blocked": "Kamera ishga tushmadi. Brauzerda kameraga ruxsat bering yoki "
+                        "telefoningiz kamerasidan foydalaning:",
+        "scan_phone": "Telefon kamerasini ochish",
+        "upload": "Surat yuklash",
         "upload_label": "Barg suratini tanlang (JPG yoki PNG). Telefonda shu yerda kamera "
                         "bilan yangi surat ham olishingiz mumkin.",
         "photo_source": "Surat manbasi",
@@ -167,7 +180,13 @@ UI = {
         "tip": "**Совет по фото:** снимайте крупным планом **один лист на растении**, при "
                "дневном свете, чтобы лист занимал большую часть кадра. На сорванных листьях "
                "или снимках целого растения модель работает гораздо хуже.",
-        "camera": "Сделать фото", "upload": "Загрузить фото",
+        "camera": "Сканировать лист", "scan_again": "Сканировать другой лист",
+        "scan_hint": "Поместите один лист в рамку", "scan_shot": "Сделать фото",
+        "scan_flash": "Включить / выключить вспышку",
+        "scan_blocked": "Камера не запустилась. Разрешите доступ к камере в браузере или "
+                        "используйте камеру телефона:",
+        "scan_phone": "Открыть камеру телефона",
+        "upload": "Загрузить фото",
         "upload_label": "Выберите фото листа (JPG или PNG). На телефоне здесь можно "
                         "также сделать новое фото камерой.",
         "photo_source": "Источник фото",
@@ -382,17 +401,47 @@ def use_streamlit_secret():
 
 # ---------- Page parts ----------
 
-def photo_input(t):
-    """Camera or upload; returns the uploaded file (or None)."""
+class ScannedPhoto(io.BytesIO):
+    """A scanned photo that behaves like an uploaded file."""
+    name = "scan.jpg"
+
+
+def forget_scan():
+    """'Scan another leaf': drop the photo and use a fresh scanner (new key)."""
+    st.session_state.pop("scan_photo", None)
+    st.session_state["scan_number"] = st.session_state.get("scan_number", 0) + 1
+
+
+def scanned_photo(t, active):
+    """Scanner, or the photo already scanned in this session + 'scan another' button."""
+    if "scan_photo" in st.session_state:
+        st.button("📷 " + t["scan_again"], type="primary", key="scan_again",
+                  on_click=forget_scan)
+        return ScannedPhoto(st.session_state["scan_photo"])
+    if active:              # not while another tab is open: keep the camera off
+        scan_leaf({"hint": t["scan_hint"], "shot": t["scan_shot"], "flash": t["scan_flash"],
+                   "blocked": t["scan_blocked"], "phone_camera": t["scan_phone"]},
+                  key=f'scanner_{st.session_state.get("scan_number", 0)}')
+    return None
+
+
+def photo_input(t, active=True):
+    """Scanner or upload; returns the photo file (or None)."""
     # Upload is the default; the live camera starts only when the user picks it
     # (st.tabs would start the camera at once, even in a hidden tab).
     # The fixed keys matter: without them Streamlit identifies a widget by its label, so
     # changing the language made a new, empty widget and the photo + result disappeared.
-    choice = st.radio(t["photo_source"], ["upload", "camera"], horizontal=True,
-                      format_func=lambda option: t[option], key="photo_source",
+    # The radio sends its translated text, so it gets one key per language and starts with
+    # the choice made in the previous language (see main).
+    options = ["upload", "camera"]
+    choice = st.radio(t["photo_source"], options, horizontal=True,
+                      index=options.index(st.session_state["source_default"]),
+                      format_func=lambda option: t[option],
+                      key=f'photo_source_{st.session_state["tab_language"]}',
                       label_visibility="collapsed")
+    st.session_state["source_choice"] = choice
     if choice == "camera":
-        return st.camera_input(t["camera"], key="camera_photo", label_visibility="collapsed")
+        return scanned_photo(t, active)
     return st.file_uploader(t["upload_label"], type=["jpg", "jpeg", "png"],
                             key="uploaded_photo")
 
@@ -592,7 +641,7 @@ def diagnose_page(lang, t, show_advice=True):
     """show_advice=False: tab not open -> keep the photo, but do not wait for the AI."""
     step(1, t["step_photo"])
     note("tip", "📸", t["tip"])
-    photo_file = photo_input(t)
+    photo_file = photo_input(t, active=show_advice)
     allow_save = st.checkbox(t["save"], key="allow_save")
     st.caption("🔒 " + t["privacy"])
     if photo_file is None:
@@ -714,8 +763,14 @@ def main():
               f'🌤️ {t["page_weather"]}', f'🗓️ {t["page_calendar"]}', f'ℹ️ {t["page_about"]}']
     # Lazy tabs: only the open tab is built, so switching language or tab is quick.
     # The key includes the language (labels change), and the open tab is remembered.
-    index = st.session_state.get("tab_index", 0)
-    tabs = st.tabs(labels, key=f"tabs_{lang}", default=labels[index], on_change="rerun")
+    # The default may only change together with the language: a default that changes on
+    # every tap resets the tabs, and the user cannot go back to the first tab.
+    if st.session_state.get("tab_language") != lang:
+        st.session_state["tab_language"] = lang
+        st.session_state["tab_default"] = st.session_state.get("tab_index", 0)
+        st.session_state["source_default"] = st.session_state.get("source_choice", "upload")
+    tabs = st.tabs(labels, key=f"tabs_{lang}", on_change="rerun",
+                   default=labels[st.session_state["tab_default"]])
     index = next((i for i, tab in enumerate(tabs) if tab.open), 0)
     st.session_state["tab_index"] = index
     pages = {1: lambda: history_page(lang, t), 2: lambda: weather_page(lang, t),
