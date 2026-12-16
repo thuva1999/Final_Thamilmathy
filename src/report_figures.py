@@ -145,6 +145,7 @@ def pipeline():
     """Boxes and arrows: the two AI parts and how the first feeds the second."""
     steps = [
         ("Photo", "one cotton leaf\n(camera or upload)", "#f3f2ef"),
+        ("Leaf check", "not cotton: no\ndiagnosis; unfamiliar\nphoto: never 'Sure'", "#d8e8fb"),
         ("Classifier", "MobileNetV3-Small\n7 classes, top-3 +\nconfidence", "#d8e8fb"),
         ("Confidence rule", "high ≥ 0.75: diagnosis\n0.5–0.75: 'A or B'\n< 0.5: retake photo",
          "#d8e8fb"),
@@ -153,7 +154,7 @@ def pipeline():
         ("LLM (Gemini)", "4-part advice in\nEnglish / Uzbek /\nRussian, cites rows", "#fde3d4"),
         ("Safety check", "numbers not in rows?\n→ show table rows\n(also if no AI)", "#fde3d4"),
     ]
-    fig, ax = plt.subplots(figsize=(11, 2.9))
+    fig, ax = plt.subplots(figsize=(12.8, 2.9))
     ax.set_xlim(0, len(steps) * 1.8)
     ax.set_ylim(-0.6, 1.9)
     ax.axis("off")
@@ -167,9 +168,9 @@ def pipeline():
         if i < len(steps) - 1:
             ax.add_patch(FancyArrowPatch((x + 1.53, 0.67), (x + 1.87, 0.67),
                                          arrowstyle="-|>", mutation_scale=12, color=MUTED_COLOR))
-    ax.text(0.1 + 1.8 + 0.75 + 0.9, 1.65, "Area 4: computer vision (built and evaluated by me)",
+    ax.text(0.1 + 2 * 1.8 + 0.75, 1.65, "Area 4: computer vision (built and evaluated by me)",
             ha="center", fontsize=9, color="#1b64be")
-    ax.text(0.1 + 4 * 1.8 + 0.75, 1.65, "Area 5: language model with retrieval (RAG)",
+    ax.text(0.1 + 5 * 1.8 + 0.75, 1.65, "Area 5: language model with retrieval (RAG)",
             ha="center", fontsize=9, color="#b8501f")
     ax.text(len(steps) * 0.9, -0.4, "Streamlit app shows: class, confidence, runner-up, "
             "advice, source rows, 'not a replacement for an agronomist'",
