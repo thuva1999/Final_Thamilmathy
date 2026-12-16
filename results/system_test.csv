@@ -1,0 +1,4 @@
+photos,n,sure_before,sure_wrong_before,sure,sure_wrong,a_or_b,a_or_b_right,retake,refused
+"SAR-CLD test, known classes",319,304,6,296,6,18,17,3,2
+"EWU, known classes",350,243,153,154,67,144,40,21,31
+"EWU, unknown diseases",732,450,450,61,61,482,0,66,123
