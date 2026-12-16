@@ -3,32 +3,31 @@
 Why: the classifier knows only 7 cotton classes and softmax always adds up to 100%, so an
 apple leaf also gets a cotton disease, often with high confidence.
 
-Idea: look at the 576 features the network makes from a photo (after pooling).
-Three rules are compared:
-  confidence : reject if the top-1 softmax probability is low (what the app had before)
-  distance   : reject if the photo is far from its 5 nearest cotton training photos
-  classifier : logistic regression "cotton / not cotton" on the features
+Two checks use the 576 features the network makes from a photo (after pooling):
+  1. cotton check   : logistic regression "cotton / other leaf". It also learns from altered
+                      copies (zoomed, blurred, dark, bright, colour shift), because real
+                      phone photos differ from the dataset. Not cotton -> no diagnosis.
+  2. familiar check : average similarity to the 5 nearest cotton training photos. Cotton but
+                      not familiar -> the app never says "Sure", only "possibly A or B".
+(The first version used check 2 alone to refuse photos: it refused most cotton leaves that
+were not close-ups like the training photos.)
 
 Data (fair split):
-  cotton     : SAR-CLD train (fit), val (threshold), test (report)
+  cotton     : SAR-CLD train (fit), val (development), test (report)
   other leaf : PlantDoc, IIT Gandhinagar, CC BY 4.0, https://arxiv.org/abs/1911.10317
-               train photos (fit) and test photos (report). Apple, grape and corn are
-               NEVER used to fit the rule, so they show how it works on unseen plants.
-  EWU        : cotton from another dataset; only reported, never used to fit or choose.
-
-To compare the rules, every threshold accepts 95% of the cotton VALIDATION photos.
-The app uses the DISTANCE rule (it needs no photos of other plants to learn from) with a
-more relaxed threshold: at most 10% of the PlantDoc train photos (seen plants only) may
-pass. The strict threshold refused too many blurred or very close photos of real cotton.
+               train photos: 75% fit, 25% threshold; test photos: report. Apple, grape and
+               corn are NEVER used to fit or set thresholds (= unseen plants).
+  EWU        : cotton from another dataset; only reported, never used to fit.
 
 Outputs:
-  results/unknown_check.csv            accepted / rejected share per rule and photo group
-  results/fig_unknown_check.png        the same as a figure
-  results/unknown_check_diagnosis.csv  accuracy of the diagnosis: accepted vs refused photos
-  models/unknown_check.npz             the chosen rule, used by the app
+  results/unknown_check.csv            share refused / unsure / sure, per photo group
+  results/fig_unknown_check.png        cotton and other leaves: first version vs now
+  results/unknown_check_diagnosis.csv  accuracy of the diagnosis: familiar or not
+  models/unknown_check.npz             both checks, used by the app
 
 Run from the project folder:  python src/unknown_check.py
 """
+import random
 from pathlib import Path
 
 import matplotlib
@@ -36,9 +35,8 @@ import matplotlib.ticker
 import numpy as np
 import pandas as pd
 import torch
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageFilter
 from sklearn.linear_model import LogisticRegression
-from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 
 from classifier import load_model, prepare
@@ -49,13 +47,13 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 PLANTDOC = ROOT / "data/raw/plantdoc/repo"
 CACHE = ROOT / "data/cache/unknown_features.npz"
+CACHE_ALTERED = ROOT / "data/cache/unknown_features_altered.npz"
 RESULTS = ROOT / "results"
 RULE_FILE = ROOT / "models/unknown_check.npz"
 UNSEEN = ("apple", "grape", "corn")     # plants kept out of fitting
-KEEP_COTTON = 0.95                      # share of cotton validation photos to accept
-MAX_OTHER = 0.10                        # app rule: share of other leaves that may pass
-APP_RULE = "distance (app)"
-BOTH = "app: check + confidence"        # a confident diagnosis needs both
+MAX_OTHER = 0.05          # cotton check: share of other leaves that may pass
+MAX_FAMILIAR = 0.10       # familiar check: share of other leaves that may look familiar
+NEIGHBOURS = 5
 SEED = 42
 
 
@@ -69,14 +67,14 @@ def plantdoc_files(part):
 
 
 @torch.no_grad()
-def features(paths, model, info):
-    """576 features and 7 class probabilities for every photo."""
+def features(paths, model, info, change=lambda image: image):
+    """576 features and 7 class probabilities for every photo (after an optional change)."""
     feats, probs = [], []
     for start in range(0, len(paths), 32):
         batch = []
         for path in paths[start:start + 32]:
             with Image.open(path) as image:
-                batch.append(info["transform"](prepare(image)))
+                batch.append(info["transform"](change(prepare(image))))
         f = model.avgpool(model.features(torch.stack(batch))).flatten(1)
         feats.append(f.numpy())
         probs.append(torch.softmax(model.classifier(f), dim=1).numpy())
@@ -110,105 +108,159 @@ def unit(f):
     return f / np.linalg.norm(f, axis=1, keepdims=True)
 
 
-def make_rules(groups, data):
-    """The three rules: name -> function(features, probabilities) -> cotton score."""
-    train = data["train"][0]
-    neighbours = NearestNeighbors(n_neighbors=5, metric="cosine").fit(unit(train))
+def centre_crop(image, share):
+    side = int(min(image.size) * share)
+    x, y = (image.width - side) // 2, (image.height - side) // 2
+    return image.crop((x, y, x + side, y + side))
+
+
+# Fixed changes, only for testing: what can go wrong with a phone photo
+ALTERED = {
+    "very close (40% crop)": lambda im: centre_crop(im, 0.4),
+    "blurred": lambda im: im.filter(ImageFilter.GaussianBlur(im.width / 130)),
+    "dark": lambda im: ImageEnhance.Brightness(im).enhance(0.55),
+    "too bright": lambda im: ImageEnhance.Brightness(im).enhance(1.6),
+}
+
+
+def random_change(image, rng):
+    """Random zoom, blur, light, colour and rotation, for the training photos."""
+    image = image.copy()
+    image.thumbnail((500, 500))
+    if rng.random() < 0.6:
+        side = int(min(image.size) * rng.uniform(0.4, 1))
+        x, y = rng.randint(0, image.width - side), rng.randint(0, image.height - side)
+        image = image.crop((x, y, x + side, y + side))
+    if rng.random() < 0.5:
+        image = image.filter(ImageFilter.GaussianBlur(rng.uniform(0.5, 4) * image.width / 500))
+    image = ImageEnhance.Brightness(image).enhance(rng.uniform(0.5, 1.6))
+    image = ImageEnhance.Color(image).enhance(rng.uniform(0.6, 1.4))
+    image = ImageEnhance.Contrast(image).enhance(rng.uniform(0.7, 1.3))
+    warm = np.array([rng.uniform(0.85, 1.15), 1, rng.uniform(0.85, 1.15)])
+    image = Image.fromarray((np.asarray(image) * warm).clip(0, 255).astype("uint8"))
+    return image.rotate(rng.choice([0, 90, 180, 270]), expand=True)
+
+
+def load_altered(groups):
+    """Features of altered photos: 2 random copies (training), 1 per fixed change (test)."""
+    if CACHE_ALTERED.exists():
+        with np.load(CACHE_ALTERED) as saved:
+            return {name: (saved[f"{name}_f"], saved[f"{name}_p"])
+                    for name in sorted({k[:-2] for k in saved.files})}
+    model, info = load_model()
+    rng = random.Random(SEED)
+    data = {}
+    for name in ["train", "other_train"]:
+        paths = [p for p in groups[name]["path"] for _ in range(2)]
+        data[name] = features(paths, model, info, lambda im: random_change(im, rng))
+    for name, change in ALTERED.items():
+        data[name] = features(list(groups["test"]["path"]), model, info, change)
+    np.savez(CACHE_ALTERED, **{f"{n}_f": d[0] for n, d in data.items()},
+             **{f"{n}_p": d[1] for n, d in data.items()})
+    return data
+
+
+def fit_cotton_check(groups, data, altered, dev):
+    """Logistic regression -> weights and offset; score >= 0 means cotton."""
     seen = ~groups["other_train"]["plant"].isin(UNSEEN).to_numpy()
-    other = data["other_train"][0][seen]
-    scaler = StandardScaler().fit(np.concatenate([train, other]))
+    fit = seen & ~dev
+    cotton = np.concatenate([data["train"][0], altered["train"][0]])
+    other = np.concatenate([data["other_train"][0][fit],
+                            altered["other_train"][0][np.repeat(fit, 2)]])
+    x = np.concatenate([cotton, other])
+    scaler = StandardScaler().fit(x)
     logistic = LogisticRegression(C=0.01, class_weight="balanced", max_iter=5000,
                                   random_state=SEED)
-    logistic.fit(scaler.transform(np.concatenate([train, other])),
-                 np.r_[np.ones(len(train)), np.zeros(len(other))])
-    rules = {
-        "confidence": lambda f, p: p.max(axis=1),
-        "distance": lambda f, p: 1 - neighbours.kneighbors(unit(f))[0].mean(axis=1),
-        "classifier": lambda f, p: logistic.decision_function(scaler.transform(f)),
-    }
-    return rules
+    logistic.fit(scaler.transform(x), np.r_[np.ones(len(cotton)), np.zeros(len(other))])
+    weights = logistic.coef_[0] / scaler.scale_
+    offset = logistic.intercept_[0] - weights @ scaler.mean_
+    scores = data["other_train"][0][seen & dev] @ weights + offset
+    return weights, offset - np.quantile(scores, 1 - MAX_OTHER)
 
 
-def diagnosis_table(groups, data, score, threshold):
-    """Is the diagnosis right more often for accepted photos than for refused ones?"""
-    classes = np.array(load_model()[1]["classes"])
-    rows = []
-    for name, label in [("test", "Cotton test (SAR-CLD)"), ("ewu_external", "EWU, shared classes")]:
-        known = groups[name]["class"].isin(classes).to_numpy()
-        f, p = data[name][0][known], data[name][1][known]
-        correct = classes[p.argmax(axis=1)] == groups[name]["class"][known].to_numpy()
-        accepted = score(f, p) >= threshold
-        rows.append({"photos": label, "n": len(f), "accepted": accepted.mean(),
-                     "accuracy_all": correct.mean(), "accuracy_accepted": correct[accepted].mean(),
-                     "accuracy_refused": correct[~accepted].mean(), "n_refused": (~accepted).sum()})
-    table = pd.DataFrame(rows).round(3)
-    table.to_csv(RESULTS / "unknown_check_diagnosis.csv", index=False)
-    print(table.to_string(index=False))
+def similarity(f, train):
+    """Average cosine similarity to the 5 nearest cotton training photos."""
+    return np.sort(unit(f) @ unit(train).T, axis=1)[:, -NEIGHBOURS:].mean(axis=1)
 
 
 def plot(table):
-    """Share of photos accepted as cotton: old rule vs the rule in the app."""
-    old = table[table["rule"] == "confidence"]
-    new = table[table["rule"] == BOTH]
-    y = np.arange(len(old))
-    fig, ax = plt.subplots(figsize=(8, 4.2))
-    for offset, part, colour, label in [(-0.19, old, "#f47230", "Before: confidence only"),
-                                        (0.19, new, "#257de0", "Now: cotton leaf check + confidence")]:
-        bars = ax.barh(y + offset, part["accepted"], height=0.34, color=colour, label=label)
-        ax.bar_label(bars, [f"{v:.0%}" for v in part["accepted"]], padding=3, fontsize=9)
-    ax.set_yticks(y, [f"{p.strip()} (n={n})" for p, n in zip(old["photos"], old["n"])])
+    """Photos refused as 'not cotton': first version vs now."""
+    y = np.arange(len(table))
+    fig, ax = plt.subplots(figsize=(8, 5.6))
+    for offset, column, colour, label in [
+            (-0.19, "refused_first_version", "#f47230", "First version (similarity only)"),
+            (0.19, "refused", "#257de0", "Now (trained on altered photos too)")]:
+        bars = ax.barh(y + offset, table[column], height=0.34, color=colour, label=label)
+        ax.bar_label(bars, [f"{v:.0%}" for v in table[column]], padding=3, fontsize=9)
+    ax.set_yticks(y, [f"{p} (n={n})" for p, n in zip(table["photos"], table["n"])])
     ax.invert_yaxis()
     ax.set_xlim(0, 1.1)
-    ax.set_xlabel("Share of photos that get a confident diagnosis")
+    ax.set_xlabel('Share of photos refused as "not a cotton leaf"')
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.16), ncol=2, frameon=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.4, -0.12), ncol=2, frameon=False)
     fig.savefig(RESULTS / "fig_unknown_check.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
 def main():
     groups, data = load_groups()
-    rules = make_rules(groups, data)
+    altered = load_altered(groups)
+    train = data["train"][0]
+    seen = ~groups["other_train"]["plant"].isin(UNSEEN).to_numpy()
+    dev = np.random.RandomState(SEED).rand(len(seen)) < 0.25
+    weights, offset = fit_cotton_check(groups, data, altered, dev)
+    familiar_min = float(np.quantile(similarity(data["other_train"][0][seen], train),
+                                     1 - MAX_FAMILIAR))
+    info = load_model()[1]
+    classes, high = np.array(info["classes"]), info["thresholds"]["high"]
+
     plant = groups["other_test"]["plant"].to_numpy()
     f_other, p_other = data["other_test"]
     unseen = np.isin(plant, UNSEEN)
-    sets = {
-        "Cotton test (SAR-CLD)": data["test"],
-        "Cotton, other dataset (EWU)": data["ewu_external"],
-        "Other leaves, seen plants": (f_other[~unseen], p_other[~unseen]),
-        "Other leaves, unseen plants": (f_other[unseen], p_other[unseen]),
-        "  of these: apple": (f_other[plant == "apple"], p_other[plant == "apple"]),
-    }
-    thresholds = {r: float(np.quantile(s(*data["val"]), 1 - KEEP_COTTON))
-                  for r, s in rules.items()}
-    seen = ~groups["other_train"]["plant"].isin(UNSEEN).to_numpy()
-    other_dev = tuple(x[seen] for x in data["other_train"])
-    rules[APP_RULE] = rules["distance"]
-    thresholds[APP_RULE] = float(np.quantile(rules["distance"](*other_dev), 1 - MAX_OTHER))
-    high = load_model()[1]["thresholds"]["high"]
+    sets = {"Cotton test (SAR-CLD)": data["test"],
+            **{f"Cotton test, {name}": altered[name] for name in ALTERED},
+            "Cotton, other dataset (EWU)": data["ewu_external"],
+            "Other leaves, seen plants": (f_other[~unseen], p_other[~unseen]),
+            "Other leaves, unseen plants": (f_other[unseen], p_other[unseen]),
+            "of these: apple": (f_other[plant == "apple"], p_other[plant == "apple"])}
     rows = []
-    for rule, score in rules.items():
-        for name, (f, p) in sets.items():
-            accepted = score(f, p) >= thresholds[rule]
-            rows.append({"rule": rule, "photos": name, "n": len(f),
-                         "accepted": round(float(accepted.mean()), 3),
-                         "rejected": round(float(1 - accepted.mean()), 3)})
-            if rule == APP_RULE:
-                both = (accepted & (p.max(axis=1) >= high)).mean()
-                rows.append({"rule": BOTH, "photos": name, "n": len(f),
-                             "accepted": round(float(both), 3),
-                             "rejected": round(float(1 - both), 3)})
-    table = pd.DataFrame(rows)
+    for name, (f, p) in sets.items():
+        cotton = f @ weights + offset >= 0
+        familiar = similarity(f, train) >= familiar_min
+        sure = cotton & familiar & (p.max(axis=1) >= high)
+        rows.append({"photos": name, "n": len(f), "refused": (~cotton).mean(),
+                     "shown_not_sure": (cotton & ~sure).mean(), "shown_sure": sure.mean(),
+                     "refused_first_version": (~familiar).mean(),
+                     "sure_without_checks": (p.max(axis=1) >= high).mean()})
+    table = pd.DataFrame(rows).round(3)
     table.to_csv(RESULTS / "unknown_check.csv", index=False)
     plot(table)
-    diagnosis_table(groups, data, rules[APP_RULE], thresholds[APP_RULE])
-    # For the app: the cotton training features (length 1, small number format) + threshold
-    np.savez_compressed(RULE_FILE, train=unit(data["train"][0]).astype(np.float16),
-                        threshold=thresholds[APP_RULE], neighbours=5)
-    print(table.pivot(index="photos", columns="rule", values="accepted")
-          .loc[list(sets), list(rules) + [BOTH]].to_string())
-    print("thresholds:", {r: round(t, 4) for r, t in thresholds.items()})
+    print(table.to_string(index=False))
+
+    # Is the diagnosis right? (only photos of classes the model knows)
+    rows = []
+    truth = {"Cotton test (SAR-CLD)": groups["test"]["class"].to_numpy(),
+             **{f"Cotton test, {n}": groups["test"]["class"].to_numpy() for n in ALTERED},
+             "Cotton, other dataset (EWU)": groups["ewu_external"]["class"].to_numpy()}
+    for name, label in truth.items():
+        known = np.isin(label, classes)
+        f, p, label = sets[name][0][known], sets[name][1][known], label[known]
+        order = classes[np.argsort(-p, axis=1)]
+        top1, top2 = order[:, 0] == label, (order[:, :2] == label[:, None]).any(axis=1)
+        cotton = f @ weights + offset >= 0
+        familiar = similarity(f, train) >= familiar_min
+        for part, mask in [("familiar", cotton & familiar), ("unfamiliar", cotton & ~familiar)]:
+            if mask.any():
+                rows.append({"photos": name, "part": part, "n": mask.sum(),
+                             "top1_correct": top1[mask].mean(), "top2_correct": top2[mask].mean()})
+    diagnosis = pd.DataFrame(rows).round(3)
+    diagnosis.to_csv(RESULTS / "unknown_check_diagnosis.csv", index=False)
+    print(diagnosis.to_string(index=False))
+
+    np.savez_compressed(RULE_FILE, weights=weights.astype(np.float32), offset=offset,
+                        train=unit(train).astype(np.float16), threshold=familiar_min,
+                        neighbours=NEIGHBOURS)
 
 
 if __name__ == "__main__":

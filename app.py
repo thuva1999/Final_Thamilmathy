@@ -37,7 +37,7 @@ def drop_old_modules():
 drop_old_modules()
 
 from advisor import class_label, get_advice, source_citation  # noqa: E402
-from classifier import classify, load_model, looks_like_cotton  # noqa: E402
+from classifier import check_leaf, classify, load_model  # noqa: E402
 import weather  # noqa: E402
 from scanner import scan_leaf  # noqa: E402
 
@@ -70,7 +70,8 @@ UI = {
                           "far away: take a new close-up of one leaf on the plant.",
         "is_cotton": "It is a cotton leaf – show the result",
         "less_sure": "This photo looks different from the cotton photos the app knows. **The "
-                     "result is less reliable**, so please ask an agronomist.",
+                     "result is less reliable.** Try a sharp close-up of one leaf on the plant, in "
+                     "daylight, or ask an agronomist.",
         "upload": "Upload a photo",
         "upload_label": "Choose a leaf photo (JPG or PNG). On a phone you can also take a "
                         "new photo with your camera here.",
@@ -146,7 +147,8 @@ UI = {
                           "qayta suratga oling.",
         "is_cotton": "Bu g'o'za bargi – natijani ko'rsatish",
         "less_sure": "Bu surat ilova biladigan g'o'za suratlaridan farq qiladi. **Natija kamroq "
-                     "ishonchli**, iltimos, agronomdan so'rang.",
+                     "ishonchli.** O'simlikdagi bitta bargni kunduzi, yaqindan va aniq suratga "
+                     "oling yoki agronomdan so'rang.",
         "upload": "Surat yuklash",
         "upload_label": "Barg suratini tanlang (JPG yoki PNG). Telefonda shu yerda kamera "
                         "bilan yangi surat ham olishingiz mumkin.",
@@ -224,7 +226,8 @@ UI = {
                           "или снятым издалека: снимите крупным планом один лист на растении.",
         "is_cotton": "Это лист хлопчатника – показать результат",
         "less_sure": "Это фото отличается от фото хлопчатника, которые знает приложение. "
-                     "**Результат менее надёжен**, посоветуйтесь с агрономом.",
+                     "**Результат менее надёжен.** Сделайте чёткий крупный снимок одного листа на "
+                     "растении при дневном свете или посоветуйтесь с агрономом.",
         "upload": "Загрузить фото",
         "upload_label": "Выберите фото листа (JPG или PNG). На телефоне здесь можно "
                         "также сделать новое фото камерой.",
@@ -419,7 +422,7 @@ def bar_row(label, p):
 
 @st.cache_resource
 def get_model():
-    """Load the classifier and the cotton leaf check once per server (not on every click)."""
+    """Load the classifier and both leaf checks once per server (not on every click)."""
     return load_model()
 
 
@@ -681,7 +684,7 @@ def confirm_cotton(photo_id):
 
 
 def not_cotton_card(image, photo_id, t):
-    """The photo is unlike the cotton training photos: no diagnosis and no advice, unless
+    """The photo does not look like a cotton leaf: no diagnosis and no advice, unless
     the user confirms that it is a cotton leaf."""
     step(2, t["step_result"])
     col_photo, col_text = st.columns([2, 3], vertical_alignment="center")
@@ -708,12 +711,14 @@ def diagnose_page(lang, t, show_advice=True):
     image = Image.open(photo_file)
     model, info = get_model()
     photo_id = hashlib.md5(photo_file.getvalue()).hexdigest()
-    known = looks_like_cotton(image, model, info)
-    if not known and photo_id not in st.session_state.setdefault("confirmed_cotton", set()):
+    leaf = check_leaf(image, model, info)   # "cotton", "unfamiliar" or "other"
+    if leaf == "other" and photo_id not in st.session_state.setdefault("confirmed_cotton", set()):
         if show_advice:
             not_cotton_card(image, photo_id, t)
         return
     top, band = classify(image, model, info)
+    if leaf != "cotton" and band == "high":
+        band = "medium"   # unlike the training photos: never say "Sure"
     add_to_history(photo_file.getvalue(), image, top, band)
     if not show_advice:
         return
@@ -724,7 +729,7 @@ def diagnose_page(lang, t, show_advice=True):
         st.image(image, width="stretch")
     with col_result:
         result_card(top, band, lang, t)
-    if not known:
+    if leaf != "cotton":
         note("warn", "⚠️", t["less_sure"])
 
     advice_section(top, band, lang, t)
@@ -747,8 +752,9 @@ def about_page():
 1. **Computer vision.** A MobileNetV3-Small network (ImageNet weights, fine-tuned with
    augmentation) sorts the photo into one of 7 classes:
    {", ".join(info["classes"])}.
-2. **Cotton leaf check.** The photo's features are compared with the cotton training photos.
-   If they are too different, the app gives no diagnosis (you can still ask for the result).
+2. **Cotton leaf check.** A second small model decides "cotton or another plant". If it is
+   another plant, the app gives no diagnosis (you can still ask for the result). If it is
+   cotton but unlike the training photos, the app never says "Sure" and shows a warning.
 3. **Confidence rule.** If the best class has at least {info["thresholds"]["high"]:.0%}
    probability, the app gives a diagnosis. Between {info["thresholds"]["low"]:.0%} and
    {info["thresholds"]["high"]:.0%} it says "possibly A or B" and how to tell them apart.
@@ -765,12 +771,15 @@ def about_page():
   leaves only): accuracy **{ext["EWU external"]["accuracy"]:.1%}**. These are picked leaves
   photographed on paper, so the model is much weaker on photos that look different from
   its training photos. Please follow the photo tip.
-- Leaves of other plants (231 PlantDoc test photos): about **7%** still get a confident cotton
-  diagnosis (before the cotton leaf check: about 61%). For apple leaves it is 5 of 29.
+- Leaves of other plants (231 PlantDoc test photos): **86%** are refused (27 of 29 apple
+  leaves), and about 1% get a "Sure" result (without the check: about 61%).
+- Cotton leaves wrongly refused: about 1% of the SAR-CLD-2024 test photos and 14% of the
+  East West University photos.
 
 ### Limits
-- The cotton leaf check can be wrong in both directions: some other leaves pass, and unusual,
-  blurred or very close photos of real cotton can be refused.
+- The cotton leaf check can be wrong in both directions: some other leaves pass, and some
+  real cotton leaves are refused.
+- When the app warns that a photo looks different, the problem it names is often wrong.
 - Only the 7 classes above are known. Other diseases (for example Fusarium or
   Verticillium wilt) will be given a wrong class, sometimes with high confidence.
 - Uzbek and Russian texts were machine-assisted and still need a check by a native speaker.

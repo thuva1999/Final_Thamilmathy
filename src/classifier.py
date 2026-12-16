@@ -8,7 +8,7 @@ training code (and does not download ImageNet weights on every start).
     top  : list of (class name, probability), best first (3 entries)
     band : "high", "medium" or "low" (confidence rule from Step 5)
 
-  looks_like_cotton(image, model, info)   False = probably not a cotton leaf (Step 10)
+  check_leaf(image, model, info)          "cotton", "unfamiliar" or "other" (Step 10)
 """
 import json
 from pathlib import Path
@@ -44,7 +44,8 @@ def load_model():
     info["classes"] = ckpt["classes"]
     if UNKNOWN_FILE.exists():    # missing only before src/unknown_check.py ran once
         with np.load(UNKNOWN_FILE) as rule:
-            info["unknown_check"] = {"train": rule["train"].astype(np.float32),
+            info["unknown_check"] = {"weights": rule["weights"], "offset": float(rule["offset"]),
+                                     "train": rule["train"].astype(np.float32),
                                      "threshold": float(rule["threshold"]),
                                      "neighbours": int(rule["neighbours"])}
     return model, info
@@ -75,15 +76,19 @@ def classify(image: Image.Image, model, info, k=3):
 
 
 @torch.no_grad()
-def looks_like_cotton(image: Image.Image, model, info):
-    """Compare the photo's 576 features with the cotton training photos: is the average
-    similarity to the 5 most similar ones high enough? (It is a check, not a proof.)"""
+def check_leaf(image: Image.Image, model, info):
+    """Runs before the diagnosis (made by src/unknown_check.py). It is a check, not a proof.
+    "other"      : does not look like a cotton leaf
+    "unfamiliar" : cotton, but unlike the training photos -> the diagnosis is less reliable
+    "cotton"     : similar to the training photos"""
     x = info["transform"](prepare(image)).unsqueeze(0)
     features = model.avgpool(model.features(x)).flatten().numpy()
     rule = info["unknown_check"]
+    if features @ rule["weights"] + rule["offset"] < 0:
+        return "other"
     similarity = rule["train"] @ (features / np.linalg.norm(features))
     closest = np.sort(similarity)[-rule["neighbours"]:]
-    return bool(closest.mean() >= rule["threshold"])
+    return "cotton" if closest.mean() >= rule["threshold"] else "unfamiliar"
 
 
 if __name__ == "__main__":
